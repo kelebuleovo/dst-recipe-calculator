@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1411">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="荒野手记">
+<title>荒野手记 · 饥荒联机版配方与烹饪</title>
+<link rel="icon" href="assets/favicon.webp">
+<!--INLINE_STYLE-->
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.8 2.8" opacity=".55"/>
+          <path d="M12.5 24.5h23l-1.4 5.4a4.2 4.2 0 0 1-4 3.1H17.9a4.2 4.2 0 0 1-4-3.1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M9.5 24.5h29" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M20 36.2h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".65"/>
+          <path d="M24 8.2c1.7 2.9.7 5.2 2.6 7.1 1.1-1 1.6-2.1 1.8-3.4 2.5 2.5 4.1 5.2 4.1 7.9 0 3.7-3 6.2-6.5 6.2s-6-2-6-5.5c0-2.9 1.7-5.4 3.8-7.5.1 1.5.6 2.5 1.3 3.2 1.4-2.5.6-5-1.1-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M19.6 38.4l-2.2 3.4M28.4 38.4l2.2 3.4M24 38.8v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>荒野手记</h1>
+          <p class="tagline">饥荒联机版 · 配方与烹饪图鉴</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn text-btn" id="densityBtn" aria-label="切换大字模式" aria-pressed="false" title="大字 / 标准">Aa</button>
+        <button class="icon-btn" id="infoBtn" aria-label="使用说明" title="使用说明">?</button>
+      </div>
+    </div>
+
+    <nav class="main-tabs" role="tablist" aria-label="功能切换">
+      <button class="mtab active" data-tab="craft" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8.5-8.5"/><path d="M9.5 4.5 19 14c-2.6 2.4-5.4 2.8-8.2 1.2-2.8-1.6-4.2-4-3.8-7.2"/><path d="M6.5 11.5 4 9l2-2 2.5 2.5"/></svg>
+        <span>制作</span>
+      </button>
+      <button class="mtab" data-tab="cook" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v5.6A3.4 3.4 0 0 1 16.6 20H7.4A3.4 3.4 0 0 1 4 16.6z"/><path d="M2 12h2M20 12h2M9 8c0-1.8 1.7-1.9 1.7-3.6M13.3 8c0-1.8 1.7-1.9 1.7-3.6"/></svg>
+        <span>烹饪</span>
+      </button>
+      <button class="mtab" data-tab="ing" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-8.5.3-14 4.4-14 10.4 0 2 .7 3.7 1.9 5.1C10 16.4 13.4 12.2 18 9.2c-3.6 3.6-6.7 7.4-8.6 10.6 1.9.2 3.7-.2 5.4-1.2C19 16 20.6 10.6 20 4z"/></svg>
+        <span>食材属性</span>
+      </button>
+      <button class="mtab" data-tab="query" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.6 10.4a2.4 2.4 0 0 1-2.4 2H8a2.4 2.4 0 0 1-2.4-2z"/><path d="M8 8V6.4a4 4 0 0 1 8 0V8"/><circle cx="10.6" cy="13" r="2.3"/><path d="m12.4 14.8 1.8 1.8"/></svg>
+        <span>烹饪查询</span>
+      </button>
+    </nav>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="M16.2 16.2 21 21"/></svg>
+      <input id="search" type="search" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索物品 / 英文名 / 原料…" aria-label="搜索">
+      <button class="clear-btn" id="clearSearch" aria-label="清除搜索" hidden>×</button>
+    </div>
+  </header>
+
+  <!-- 制作 -->
+  <section class="view active" id="view-craft" aria-label="制作">
+    <div class="cats-row">
+      <nav class="cats" id="cats" aria-label="物品分类"></nav>
+      <button class="cats-more" id="catsMore" aria-label="查看全部分类">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+        <span>更多</span>
+      </button>
+    </div>
+
+    <main class="grid-wrap" id="gridWrap">
+      <div class="grid-meta" id="gridMeta"></div>
+      <div class="grid" id="grid"></div>
+    </main>
+
+    <section class="results" id="results" aria-label="原料清单">
+      <div class="resize-bar" data-resize="craft" role="separator" aria-label="拖动调整原料清单高度" aria-orientation="horizontal"><span class="resize-pill"></span></div>
+      <div class="res-head" id="resHead">
+        <div class="res-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1.3 12H3.7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <h2>原料清单</h2>
+          <span class="res-summary" id="resSummary"></span>
+        </div>
+        <div class="res-actions">
+          <button class="clear-all" id="clearAll" hidden>清空</button>
+          <button class="toggle-btn" id="toggleBtn" aria-label="展开或收起原料清单">
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="results-body" id="resultsBody">
+        <div class="selected-strip" id="selectedStrip"></div>
+        <div id="resultSections"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 烹饪 -->
+  <section class="view" id="view-cook" aria-label="烹饪">
+    <div class="list-wrap" id="cookWrap">
+      <div class="list-lead">
+        <div class="list-meta" id="cookMeta"></div>
+        <div class="seg-row" id="cookSeg"></div>
+        <div class="tool-row">
+          <button class="tool-btn" id="cookSortBtn" aria-haspopup="dialog">
+            <span class="tool-k">排序</span><b id="cookSortLabel">默认顺序</b>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+          <button class="tool-btn" id="cookRoleBtn" aria-haspopup="dialog">
+            <span class="tool-k">忌口</span><b id="cookRoleLabel">不限</b>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="thead cook" aria-hidden="true">
+        <span>图标</span><span>名称</span><span>三维影响</span><span>保质·烹饪</span><span>属性要求 · 特殊要求</span>
+      </div>
+      <div id="cookList" class="ledger"></div>
+      <div class="list-foot" id="cookFoot"></div>
+    </div>
+  </section>
+
+  <!-- 食材属性 -->
+  <section class="view" id="view-ing" aria-label="食材属性">
+    <div class="list-wrap" id="ingWrap">
+      <div class="list-lead">
+        <div class="list-meta" id="ingMeta"></div>
+        <div class="seg-row tag-seg" id="ingSeg"></div>
+      </div>
+      <div class="thead ing" aria-hidden="true">
+        <span>图标</span><span>名称</span><span>三维影响</span><span>食材属性</span><span>保质期·腐烂物</span>
+      </div>
+      <div id="ingList" class="ledger"></div>
+      <div class="list-foot" id="ingFoot"></div>
+    </div>
+  </section>
+
+  <!-- 烹饪查询 -->
+  <section class="view" id="view-query" aria-label="烹饪查询">
+    <main class="query-main" id="queryMain">
+      <div class="q-bag">
+        <div class="q-bag-head">
+          <span class="q-bag-title">我的食材<b id="qBagSummary">未选择</b></span>
+          <div class="q-bag-actions">
+            <button class="mini-btn" id="qPresetsBtn" aria-haspopup="dialog">方案</button>
+            <button class="clear-all" id="qClear" hidden>清空</button>
+          </div>
+        </div>
+        <div class="selected-strip q-strip" id="qStrip"></div>
+        <div class="q-mode-row">
+          <span class="q-hint">点食材加入，再点 +1（每种最多 4 个）；按 4 格上限计算可做与差材料的料理。</span>
+          <label class="q-pot"><input type="checkbox" id="qPortable"><span>便携锅 / 沃利</span></label>
+        </div>
+      </div>
+      <div class="grid-meta" id="qMeta"></div>
+      <div class="grid q-grid" id="qGrid"></div>
+    </main>
+    <section class="results" id="qResults" aria-label="可制作料理">
+      <div class="resize-bar" data-resize="query" role="separator" aria-label="拖动调整料理清单高度" aria-orientation="horizontal"><span class="resize-pill"></span></div>
+      <div class="res-head" id="qResHead">
+        <div class="res-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5h16v6.3a3.2 3.2 0 0 1-3.2 3.2H7.2A3.2 3.2 0 0 1 4 16.8z"/><path d="M2 11.5h2M20 11.5h2M9 7.5c0-2 2-2 2-4M13 7.5c0-2 2-2 2-4"/></svg>
+          <h2>可制作料理</h2>
+          <span class="res-summary" id="qResSummary"></span>
+        </div>
+        <div class="res-actions">
+          <button class="toggle-btn" id="qToggleBtn" aria-label="展开或收起可制作料理"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="results-body" id="qResultsBody">
+        <div id="qResultSections"></div>
+      </div>
+    </section>
+  </section>
+</div>
+
+<!-- 制作数量 -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+    <div class="grabber"></div>
+    <button class="sheet-close" id="sheetClose" aria-label="关闭">×</button>
+    <div class="sheet-item">
+      <div class="sheet-icon"><img id="sheetIcon" alt=""></div>
+      <div class="sheet-info">
+        <h2 id="sheetName"></h2>
+        <p class="sheet-en" id="sheetEn"></p>
+        <div class="sheet-tags" id="sheetTags"></div>
+        <div class="sheet-station" id="sheetStation"></div>
+      </div>
+    </div>
+    <div class="recipe-box">
+      <div class="recipe-label"><span>配方原料</span><span class="r-hint" id="recipeHint"></span></div>
+      <div class="recipe-lines" id="recipeLines"></div>
+    </div>
+    <div class="qty-row">
+      <span class="qty-label">制作次数</span>
+      <div class="stepper">
+        <button id="qtyMinus" aria-label="减少">−</button>
+        <input id="qtyInput" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="999" value="1" aria-label="制作次数">
+        <button id="qtyPlus" aria-label="增加">+</button>
+      </div>
+    </div>
+    <div class="quick-qty" id="quickQty">
+      <button data-q="1">1</button><button data-q="2">2</button><button data-q="5">5</button><button data-q="10">10</button><button data-q="20">20</button>
+    </div>
+    <div class="live-summary" id="liveSummary"></div>
+    <div class="sheet-actions">
+      <button class="btn danger" id="sheetRemove" hidden>移除</button>
+      <button class="btn primary" id="sheetConfirm">加入清单</button>
+    </div>
+  </div>
+</div>
+
+<!-- 全部分类 -->
+<div class="overlay" id="filterOverlay" aria-hidden="true">
+  <div class="sheet filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
+    <div class="grabber"></div>
+    <button class="sheet-close" id="filterClose" aria-label="关闭">×</button>
+    <h2 id="filterTitle">全部分类</h2>
+    <p class="filter-lead">顺序同灰机 wiki「制作」页 / 游戏制作栏；同一物品可以出现在多个分类。</p>
+    <div class="filter-grid" id="filterGrid"></div>
+  </div>
+</div>
+
+<!-- 料理详情 -->
+<div class="overlay" id="dishOverlay" aria-hidden="true">
+  <div class="sheet dish-sheet" role="dialog" aria-modal="true" aria-labelledby="dishName">
+    <div class="grabber"></div>
+    <button class="sheet-close" id="dishClose" aria-label="关闭">×</button>
+    <div class="sheet-item">
+      <div class="sheet-icon"><img id="dishIcon" alt=""></div>
+      <div class="sheet-info">
+        <h2 id="dishName"></h2>
+        <p class="sheet-en" id="dishEn"></p>
+        <div class="sheet-tags" id="dishTags"></div>
+      </div>
+    </div>
+    <div class="dish-stats" id="dishStats"></div>
+    <div class="dish-box"><div class="bl">属性要求</div><div class="bt" id="dishReq"></div></div>
+    <div class="dish-box" id="dishResBox"><div class="bl">特殊要求 / 禁忌</div><div class="bt sub" id="dishRes"></div></div>
+    <div class="dish-box gold" id="dishEffBox"><div class="bl">特殊效果</div><div class="bt" id="dishEff"></div></div>
+    <div class="dish-box" id="dishComboBox"><div class="bl">推荐配方示例（点“带入查询”自动装入食材）</div><div id="dishCombos"></div></div>
+    <div id="dishQueryNote"></div>
+  </div>
+</div>
+
+<!-- 食材详情 -->
+<div class="overlay" id="ingOverlay" aria-hidden="true">
+  <div class="sheet ing-sheet" role="dialog" aria-modal="true" aria-labelledby="ingSheetName">
+    <div class="grabber"></div>
+    <button class="sheet-close" id="ingClose" aria-label="关闭">×</button>
+    <div class="sheet-item">
+      <div class="sheet-icon"><img id="ingSheetIcon" alt=""></div>
+      <div class="sheet-info">
+        <h2 id="ingSheetName"></h2>
+        <p class="sheet-en" id="ingSheetEn"></p>
+        <div class="sheet-tags" id="ingSheetTags"></div>
+      </div>
+    </div>
+    <div class="dish-stats" id="ingSheetStats"></div>
+    <div class="dish-box"><div class="bl">食材属性</div><div class="bt" id="ingSheetAttrs"></div></div>
+    <div class="dish-box gold" id="ingSheetKeyBox">
+      <div class="bl">需要它的料理 · <span id="ingKeyCnt"></span></div>
+      <div class="dishchips" id="ingKeyList"></div>
+    </div>
+    <div class="dish-box" id="ingSheetFillBox">
+      <div class="bl">可作搭配 / 填充的料理 · <span id="ingFillCnt"></span></div>
+      <div class="dishchips" id="ingFillList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 食材方案 -->
+<div class="overlay" id="presetOverlay" aria-hidden="true">
+  <div class="sheet preset-sheet" role="dialog" aria-modal="true" aria-labelledby="presetTitle">
+    <div class="grabber"></div>
+    <button class="sheet-close" id="presetClose" aria-label="关闭">×</button>
+    <h2 id="presetTitle">食材方案</h2>
+    <p class="filter-lead">把当前「我的食材」存成方案（例如：冰箱、出门前、打 Boss 前），下次一键载入。</p>
+    <div class="preset-save">
+      <input id="presetName" type="text" maxlength="24" placeholder="给当前食材起个名字…" autocomplete="off">
+      <button class="btn primary sm" id="presetSave">保存</button>
+    </div>
+    <div id="presetList" class="preset-list"></div>
+  </div>
+</div>
+
+<!-- 通用单选（排序 / 忌口） -->
+<div class="overlay" id="choiceOverlay" aria-hidden="true">
+  <div class="sheet choice-sheet" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+    <div class="grabber"></div>
+    <button class="sheet-close" id="choiceClose" aria-label="关闭">×</button>
+    <h2 id="choiceTitle"></h2>
+    <p class="filter-lead" id="choiceLead"></p>
+    <div id="choiceList" class="choice-list"></div>
+  </div>
+</div>
+
+<!-- 使用说明 -->
+<div class="overlay" id="infoOverlay" aria-hidden="true">
+  <div class="sheet info-sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="grabber"></div>
+    <button class="sheet-close" id="infoClose" aria-label="关闭">×</button>
+    <h2 id="infoTitle">怎么用</h2>
+    <p class="lead">顶部四个页面：制作 / 烹饪 / 食材属性 / 烹饪查询。像游戏里的制作栏一样挑物品、看原料。</p>
+    <div class="info-step"><span class="num">1</span><span><strong>制作</strong>：点分类或右侧「更多」筛选，点物品选制作次数，下方「原料清单」立即列出直接原料和底层材料；清单顶部的小横条可以<strong>按住上下拖动</strong>调整高度。</span></div>
+    <div class="info-step"><span class="num">2</span><span><strong>烹饪</strong>：全部 81 道料理（70 道普通锅 + 11 道沃利专属）。可按锅具、排序（回血 / 回饥饿 / 回理智 / 保质期 / 烹饪时间）和角色忌口（薇格弗德、沃特）筛选；点一行看详情与推荐配方，可一键「带入查询」。</span></div>
+    <div class="info-step"><span class="num">3</span><span><strong>食材属性</strong>：145 种可入锅食材，只显示拥有的属性。上方属性按钮可多选（同时满足）；点任意一行打开详情，查看<strong>需要它的料理</strong>和可作搭配 / 填充的料理。</span></div>
+    <div class="info-step"><span class="num">4</span><span><strong>烹饪查询</strong>：点食材加入「我的食材」（每种最多 4 个）。下方列出<strong>现在可做</strong>（亮的，显示可行组合、组合数量与同优先级随机概率）和<strong>差材料</strong>（灰的，差 1～2 个）；点「方案」可保存多套食材组合。勾选「便携锅 / 沃利」按便携锅规则计算。</span></div>
+    <div class="info-divider"></div>
+    <p class="info-note">· 右上角「Aa」切换大字 / 标准字，方便手机阅读。</p>
+    <p class="info-note">· 料理数值、配方判定、优先级与禁忌来自饥荒联机版官方脚本；同优先级料理随机产出。</p>
+    <p class="info-note">· 角色忌口依据官方食物类型：薇格弗德只吃肉类与甜点，沃特只吃蔬菜与甜点。</p>
+    <p class="info-note">· 数据与图标整理自饥荒联机版官方脚本 / 中文语言文件及 Don't Starve Wiki（图标版权归 Klei Entertainment，仅供玩家非商业查询）。选中的清单与方案会保存在本机浏览器里。</p>
+    <p class="info-version" id="infoVersion"></p>
+    <button class="btn primary info-close" id="infoOk">知道了</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!--INLINE_DATA-->
+<!--INLINE_APP-->
+</body>
+</html>

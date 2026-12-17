@@ -1,0 +1,16 @@
+{
+  "name": "饥荒联机版 · 荒野手记（配方与烹饪手册）",
+  "version": "2.0.0",
+  "updated": "2026-12-17",
+  "counts": {
+    "craftItems": 919,
+    "craftMaterials": 262,
+    "cookRecipes": 81,
+    "cookIngredients": 145
+  },
+  "sources": [
+    "Don't Starve Together 官方游戏脚本（preparedfoods.lua / preparedfoods_warly.lua / preparednonfoods.lua / cooking.lua / tuning.lua / scrapbookdata.lua）",
+    "官方简体中文本地化文件（languages/chinese_s.po）",
+    "Don't Starve Wiki (dontstarve.wiki.gg) 图标"
+  ]
+}

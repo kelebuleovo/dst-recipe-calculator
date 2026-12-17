@@ -1,0 +1,73 @@
+name: Build, Release & Pages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate data
+        run: npm run validate
+      - name: Build release artifacts
+        run: npm run build
+      - name: Ensure release/ is committed and up to date
+        run: |
+          # index.html / README.md 的构建输出跨平台逐字节一致；zip 由 zlib 压缩，
+          # 不同 Node/zlib 版本可能有几个字节差异，仅提示不阻断。
+          if ! git diff --quiet -- release/index.html release/README.md; then
+            echo "::error::release/index.html 或 release/README.md 与源码不同步。请在本地运行 npm run build 并提交 release/。"
+            git diff --stat -- release/index.html release/README.md
+            exit 1
+          fi
+          if ! git diff --quiet -- release/; then
+            echo "::notice::release/ 中的 zip 与本次重新构建存在字节差异（通常是 zlib 版本不同），不影响使用。"
+            git diff --stat -- release/
+          fi
+      - name: Create GitHub Release (tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            手机可直接使用的产物（详见仓库 README.md）：
+            - `index.html`：单文件版，手机浏览器直接打开
+            - `dst-recipe-calculator-koder.zip`：Koder 双文件版（index.html + dst-data.js）
+            - `dst-recipe-calculator-lite.zip`：本地双文件版
+            - `dst-recipe-calculator-obsidian.zip`：Obsidian 本地包
+          files: |
+            release/index.html
+            release/dst-recipe-calculator-koder.zip
+            release/dst-recipe-calculator-lite.zip
+            release/dst-recipe-calculator-obsidian.zip
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: release
+
+  deploy-pages:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
