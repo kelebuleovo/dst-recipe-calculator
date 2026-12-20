@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="荒野手记">
-<title>荒野手记 · 饥荒联机版配方与烹饪</title>
+<title>荒野手记 · 饥荒联机版配方、烹饪与命令</title>
 <link rel="icon" href="assets/favicon.webp">
 <!--INLINE_STYLE-->
 </head>
@@ -26,7 +26,7 @@
         </svg>
         <div class="brand-text">
           <h1>荒野手记</h1>
-          <p class="tagline">饥荒联机版 · 配方与烹饪图鉴</p>
+          <p class="tagline">饥荒联机版 · 配方 · 烹饪 · 命令</p>
         </div>
       </div>
       <div class="top-actions">
@@ -51,6 +51,10 @@
       <button class="mtab" data-tab="query" role="tab" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.6 10.4a2.4 2.4 0 0 1-2.4 2H8a2.4 2.4 0 0 1-2.4-2z"/><path d="M8 8V6.4a4 4 0 0 1 8 0V8"/><circle cx="10.6" cy="13" r="2.3"/><path d="m12.4 14.8 1.8 1.8"/></svg>
         <span>烹饪查询</span>
+      </button>
+      <button class="mtab" data-tab="cmd" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg>
+        <span>命令</span>
       </button>
     </nav>
 
@@ -174,6 +178,19 @@
         <div id="qResultSections"></div>
       </div>
     </section>
+  </section>
+
+  <!-- 命令 -->
+  <section class="view" id="view-cmd" aria-label="命令">
+    <div class="cmd-wrap" id="cmdWrap">
+      <div class="cmd-lead">
+        <div class="ed-row" id="cmdEdition" role="tablist" aria-label="命令版本"></div>
+        <div class="cmd-meta" id="cmdMeta"></div>
+        <div class="seg-row cmd-seg" id="cmdSeg"></div>
+      </div>
+      <div id="cmdList" class="cmd-list"></div>
+      <div class="list-foot" id="cmdFoot"></div>
+    </div>
   </section>
 </div>
 
@@ -305,16 +322,18 @@
     <div class="grabber"></div>
     <button class="sheet-close" id="infoClose" aria-label="关闭">×</button>
     <h2 id="infoTitle">怎么用</h2>
-    <p class="lead">顶部四个页面：制作 / 烹饪 / 食材属性 / 烹饪查询。像游戏里的制作栏一样挑物品、看原料。</p>
+    <p class="lead">顶部五个页面：制作 / 烹饪 / 食材属性 / 烹饪查询 / 命令。像游戏里的制作栏一样挑物品、看原料，或在游戏外查命令、填参数、一键复制。</p>
     <div class="info-step"><span class="num">1</span><span><strong>制作</strong>：点分类或右侧「更多」筛选，点物品选制作次数，下方「原料清单」立即列出直接原料和底层材料；清单顶部的小横条可以<strong>按住上下拖动</strong>调整高度。</span></div>
     <div class="info-step"><span class="num">2</span><span><strong>烹饪</strong>：全部 81 道料理（70 道普通锅 + 11 道沃利专属）。可按锅具、排序（回血 / 回饥饿 / 回理智 / 保质期 / 烹饪时间）和角色忌口（薇格弗德、沃特）筛选；点一行看详情与推荐配方，可一键「带入查询」。</span></div>
     <div class="info-step"><span class="num">3</span><span><strong>食材属性</strong>：145 种可入锅食材，只显示拥有的属性。上方属性按钮可多选（同时满足）；点任意一行打开详情，查看<strong>需要它的料理</strong>和可作搭配 / 填充的料理。</span></div>
     <div class="info-step"><span class="num">4</span><span><strong>烹饪查询</strong>：点食材加入「我的食材」（每种最多 4 个）。下方列出<strong>现在可做</strong>（亮的，显示可行组合、组合数量与同优先级随机概率）和<strong>差材料</strong>（灰的，差 1～2 个）；点「方案」可保存多套食材组合。勾选「便携锅 / 沃利」按便携锅规则计算。</span></div>
+    <div class="info-step"><span class="num">5</span><span><strong>命令</strong>：顶部切换<strong>联机版命令 / 单机版命令</strong>（默认联机版，之后记住上次选择）。小选项为「收藏」与各分类；命令里的参数位置直接<strong>点输入框填写</strong>，输入后提示消失，点右侧「复制」会按你填好的参数复制完整命令。点命令右上角 ★ 可收藏；联机版 / 单机版的切换、分类和收藏都会保存在本机。</span></div>
     <div class="info-divider"></div>
     <p class="info-note">· 右上角「Aa」切换大字 / 标准字，方便手机阅读。</p>
     <p class="info-note">· 料理数值、配方判定、优先级与禁忌来自饥荒联机版官方脚本；同优先级料理随机产出。</p>
     <p class="info-note">· 角色忌口依据官方食物类型：薇格弗德只吃肉类与甜点，沃特只吃蔬菜与甜点。</p>
-    <p class="info-note">· 数据与图标整理自饥荒联机版官方脚本 / 中文语言文件及 Don't Starve Wiki（图标版权归 Klei Entertainment，仅供玩家非商业查询）。选中的清单与方案会保存在本机浏览器里。</p>
+    <p class="info-note">· 命令数据按 Don't Starve Wiki 的 Console / Console/Commands / Console/Don't Starve Together Commands 页面核实整理；标注了仅本地 / 仅远程 / 专用服务器 / DLC / 角色等备注。</p>
+    <p class="info-note">· 数据与图标整理自饥荒联机版官方脚本 / 中文语言文件及 Don't Starve Wiki（图标版权归 Klei Entertainment，仅供玩家非商业查询）。选中的清单、方案、命令收藏与版本选择会保存在本机浏览器里。</p>
     <p class="info-version" id="infoVersion"></p>
     <button class="btn primary info-close" id="infoOk">知道了</button>
   </div>

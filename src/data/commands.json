@@ -1,0 +1,2356 @@
+{
+ "updated": "2026-12-20",
+ "source": "Don't Starve Wiki · Console/Don't Starve Together Commands 与 Console/Commands（2026-12-20 核实）",
+ "editions": {
+  "dst": {
+   "label": "联机版命令",
+   "cats": [
+    {
+     "k": "simple",
+     "label": "简单命令"
+    },
+    {
+     "k": "player",
+     "label": "玩家命令"
+    },
+    {
+     "k": "other",
+     "label": "其他玩家"
+    },
+    {
+     "k": "world",
+     "label": "世界命令"
+    },
+    {
+     "k": "network",
+     "label": "网络/服务器"
+    },
+    {
+     "k": "misc",
+     "label": "杂项命令"
+    }
+   ],
+   "items": [
+    {
+     "id": "dst-simple-spawn-prefab",
+     "cat": "simple",
+     "title": "生成实体",
+     "en": "Spawn prefab",
+     "cmd": "c_spawn(\"{{prefab}}\",{{amount}})",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      },
+      {
+       "k": "amount",
+       "ph": "数量，默认1",
+       "val": "1"
+      }
+     ],
+     "desc": "DebugSpawn 的改进版，在鼠标位置生成指定数量的 prefab（生物/实体/物品）。数量可省略，默认 1。"
+    },
+    {
+     "id": "dst-simple-give-item",
+     "cat": "simple",
+     "title": "获得物品",
+     "en": "Give Item",
+     "cmd": "c_give(\"{{prefab}}\",{{amount}})",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      },
+      {
+       "k": "amount",
+       "ph": "数量，默认1",
+       "val": "1"
+      }
+     ],
+     "desc": "在物品栏中生成指定数量的物品。仅对能放入物品栏的物品与背包有效。数量可省略。"
+    },
+    {
+     "id": "dst-simple-go-adventuring",
+     "cat": "simple",
+     "title": "出发冒险",
+     "en": "Go Adventuring",
+     "cmd": "c_goadventuring()",
+     "desc": "给玩家一套初始冒险物品。"
+    },
+    {
+     "id": "dst-simple-scenario",
+     "cat": "simple",
+     "title": "运行场景脚本",
+     "en": "Scenario",
+     "cmd": "c_doscenario({{scenario}})",
+     "p": [
+      {
+       "k": "scenario",
+       "ph": "场景脚本名"
+      }
+     ],
+     "desc": "对当前选中的对象应用场景脚本并运行。"
+    },
+    {
+     "id": "dst-simple-set-your-health",
+     "cat": "simple",
+     "title": "设置生命值",
+     "en": "Set Your Health",
+     "cmd": "c_sethealth({{percent}})",
+     "p": [
+      {
+       "k": "percent",
+       "ph": "小数，0.9 = 90%"
+      }
+     ],
+     "desc": "把生命设为指定百分比。用小数：0.90 = 90%。"
+    },
+    {
+     "id": "dst-simple-set-your-sanity",
+     "cat": "simple",
+     "title": "设置理智值",
+     "en": "Set Your Sanity",
+     "cmd": "c_setsanity({{percent}})",
+     "p": [
+      {
+       "k": "percent",
+       "ph": "小数，0.9 = 90%"
+      }
+     ],
+     "desc": "把理智设为指定百分比。用小数：0.90 = 90%。"
+    },
+    {
+     "id": "dst-simple-set-your-hunger",
+     "cat": "simple",
+     "title": "设置饥饿值",
+     "en": "Set Your Hunger",
+     "cmd": "c_sethunger({{percent}})",
+     "p": [
+      {
+       "k": "percent",
+       "ph": "小数，0.9 = 90%"
+      }
+     ],
+     "desc": "把饥饿设为指定百分比。用小数：0.90 = 90%。"
+    },
+    {
+     "id": "dst-simple-set-your-moisture",
+     "cat": "simple",
+     "title": "设置潮湿度",
+     "en": "Set Your Moisture",
+     "cmd": "c_setmoisture({{percent}})",
+     "p": [
+      {
+       "k": "percent",
+       "ph": "小数，0.9 = 90%"
+      }
+     ],
+     "desc": "把潮湿度设为指定百分比。用小数：0.90 = 90%。"
+    },
+    {
+     "id": "dst-simple-temperature",
+     "cat": "simple",
+     "title": "设置体温",
+     "en": "Temperature",
+     "cmd": "c_settemperature({{degrees}})",
+     "p": [
+      {
+       "k": "degrees",
+       "ph": "温度数值，如 25"
+      }
+     ],
+     "desc": "设置玩家温度（原文说明写作 percentage，实际按温度数值填写）。"
+    },
+    {
+     "id": "dst-simple-god-mode",
+     "cat": "simple",
+     "title": "上帝模式",
+     "en": "God Mode",
+     "cmd": "c_godmode()",
+     "desc": "不再消耗生命/理智/饥饿（被攻击也不掉）。上帝模式下无法用命令改属性；死亡时会复活（复活后不在上帝模式）。再次输入关闭。",
+     "note": "传送（虫洞/传送法杖/懒人探险家等）或死亡后会失效"
+    },
+    {
+     "id": "dst-simple-super-god-mode",
+     "cat": "simple",
+     "title": "超级上帝模式",
+     "en": "Super God Mode",
+     "cmd": "c_supergodmode()",
+     "desc": "同上帝模式，且把全部属性回满（关闭时也会回满）；同样会复活玩家。再次输入关闭。"
+    },
+    {
+     "id": "dst-simple-maintain-your-health",
+     "cat": "simple",
+     "title": "持续恢复生命",
+     "en": "Maintain Your Health",
+     "cmd": "c_maintainhealth(ThePlayer)",
+     "desc": "类似超级上帝模式，但会持续回血。取消：c_cancelmaintaintasks(ThePlayer)"
+    },
+    {
+     "id": "dst-simple-maintain-your-sanity",
+     "cat": "simple",
+     "title": "持续恢复理智",
+     "en": "Maintain Your Sanity",
+     "cmd": "c_maintainsanity(ThePlayer)",
+     "desc": "持续恢复理智。取消：c_cancelmaintaintasks(ThePlayer)"
+    },
+    {
+     "id": "dst-simple-maintain-your-hunger",
+     "cat": "simple",
+     "title": "持续恢复饥饿",
+     "en": "Maintain Your Hunger",
+     "cmd": "c_maintainhunger(ThePlayer)",
+     "desc": "持续恢复饥饿。取消：c_cancelmaintaintasks(ThePlayer)"
+    },
+    {
+     "id": "dst-simple-maintain-your-temperature",
+     "cat": "simple",
+     "title": "持续维持体温",
+     "en": "Maintain Your Temperature",
+     "cmd": "c_maintaintemperature(ThePlayer)",
+     "desc": "持续维持体温稳定。取消：c_cancelmaintaintasks(ThePlayer)"
+    },
+    {
+     "id": "dst-simple-maintain-your-moisture",
+     "cat": "simple",
+     "title": "持续维持潮湿度",
+     "en": "Maintain Your Moisture",
+     "cmd": "c_maintainmoisture(ThePlayer)",
+     "desc": "持续维持潮湿度。取消：c_cancelmaintaintasks(ThePlayer)"
+    },
+    {
+     "id": "dst-simple-maintain-all",
+     "cat": "simple",
+     "title": "持续维持全部",
+     "en": "Maintain All",
+     "cmd": "c_maintainall(ThePlayer)",
+     "desc": "持续恢复/维持全部属性。取消：c_cancelmaintaintasks(ThePlayer)"
+    },
+    {
+     "id": "dst-simple-mob-invisibility",
+     "cat": "simple",
+     "title": "生物隐身",
+     "en": "Mob Invisibility",
+     "cmd": "c_makeinvisible()",
+     "desc": "使生物在战斗中不再以玩家为目标。并非所有情况都有效。"
+    },
+    {
+     "id": "dst-simple-set-your-running-speed",
+     "cat": "simple",
+     "title": "设置移速倍率",
+     "en": "Set Your Running Speed",
+     "cmd": "c_speedmult({{multiplier}})",
+     "p": [
+      {
+       "k": "multiplier",
+       "ph": "倍率，如 2"
+      }
+     ],
+     "desc": "标准加成移速为 1；2 = 两倍速；12 以上可轻松穿墙、在水面上行走。"
+    },
+    {
+     "id": "dst-player-action-prediction",
+     "cat": "player",
+     "title": "动作预测",
+     "en": "Action Prediction",
+     "cmd": "ThePlayer:EnableMovementPrediction({{enable}})",
+     "p": [
+      {
+       "k": "enable",
+       "ph": "true 或 false"
+      }
+     ],
+     "desc": "默认开启。设为 false 会用卡顿换取消除“橡皮筋回拉”，对战斗常有帮助。仅客户端有效，主机没有预测。",
+     "note": "仅客户端"
+    },
+    {
+     "id": "dst-player-creative-mode",
+     "cat": "player",
+     "title": "创造模式",
+     "en": "Creative Mode",
+     "cmd": "c_freecrafting()",
+     "desc": "可免费制作一切（含从未制作过的物品）。再次输入关闭。"
+    },
+    {
+     "id": "dst-player-creative-mode-2",
+     "cat": "player",
+     "title": "创造模式（备用写法）",
+     "en": "Creative Mode",
+     "cmd": "GetPlayer().components.builder:GiveAllRecipes()",
+     "desc": "解锁全部配方，等同于创造模式。"
+    },
+    {
+     "id": "dst-player-maximum-health",
+     "cat": "player",
+     "title": "最大生命",
+     "en": "Maximum Health",
+     "cmd": "ThePlayer.components.health:SetMaxHealth({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "生命上限数值"
+      }
+     ],
+     "desc": "修改角色的生命上限。"
+    },
+    {
+     "id": "dst-player-maximum-sanity",
+     "cat": "player",
+     "title": "最大理智",
+     "en": "Maximum Sanity",
+     "cmd": "ThePlayer.components.sanity:SetMax({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "理智上限数值"
+      }
+     ],
+     "desc": "修改角色的理智上限。"
+    },
+    {
+     "id": "dst-player-maximum-hunger",
+     "cat": "player",
+     "title": "最大饥饿",
+     "en": "Maximum Hunger",
+     "cmd": "ThePlayer.components.hunger:SetMax({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "饥饿上限数值"
+      }
+     ],
+     "desc": "修改角色的饥饿上限。"
+    },
+    {
+     "id": "dst-player-pause-hunger",
+     "cat": "player",
+     "title": "暂停饥饿",
+     "en": "Pause Hunger",
+     "cmd": "ThePlayer.components.hunger:Pause(true)",
+     "desc": "角色不再饿死（停止饥饿消耗）。"
+    },
+    {
+     "id": "dst-player-change-the-damage-multiplier",
+     "cat": "player",
+     "title": "伤害倍率",
+     "en": "Change the Damage Multiplier",
+     "cmd": "ThePlayer.components.combat.damagemultiplier=({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "伤害倍率，如 2"
+      }
+     ],
+     "desc": "修改角色的攻击伤害倍率。"
+    },
+    {
+     "id": "dst-player-werebeaver-transformations",
+     "cat": "player",
+     "title": "变身/解除海狸",
+     "en": "Werebeaver Transformations",
+     "cmd": "c_setbeaverness({{percentage}})",
+     "p": [
+      {
+       "k": "percentage",
+       "ph": "1 变身 / 0 变回"
+      }
+     ],
+     "desc": "伍迪变身海狸：1 = 变身海狸，0 = 变回伍迪。",
+     "note": "角色：伍迪；当前联机版官方脚本中未找到 c_setbeaverness，可能已失效"
+    },
+    {
+     "id": "dst-other-list-all-players-with-username-and-player-number",
+     "cat": "other",
+     "title": "列出所有玩家",
+     "en": "List all players with username and player number.",
+     "cmd": "c_listallplayers()",
+     "desc": "列出玩家名与玩家编号。原页面指出该命令有时不太可靠。"
+    },
+    {
+     "id": "dst-other-list-all-players-with-username-and-player-number-2",
+     "cat": "other",
+     "title": "在聊天栏打印玩家列表",
+     "en": "List all players with username and player number.",
+     "cmd": "for i, v in ipairs(AllPlayers) do TheNet:SystemMessage(tostring(i) .. \": \" .. v.name, false) end",
+     "desc": "若 c_listallplayers() 输出不完整，用这条把玩家列表打印到聊天栏。"
+    },
+    {
+     "id": "dst-other-get-a-certain-player",
+     "cat": "other",
+     "title": "获取指定玩家",
+     "en": "Get a certain player",
+     "cmd": "AllPlayers[{{number}}]",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "AllPlayers[1] 在你是主机时等于 ThePlayer。其他玩家编号见记分板（可能不准，先用 c_listallplayers() 确认）。ThePlayer 的多数命令都可换成 AllPlayers[number]。"
+    },
+    {
+     "id": "dst-other-apply-a-command-to-all-players",
+     "cat": "other",
+     "title": "对所有玩家执行命令",
+     "en": "Apply a command to all players",
+     "cmd": "for k,v in pairs(AllPlayers) do {{command}} end",
+     "p": [
+      {
+       "k": "command",
+       "ph": "命令，如 c_move(v)"
+      }
+     ],
+     "desc": "把 command 换成具体命令，用 v 代替 AllPlayers[number]。例：for k,v in pairs(AllPlayers) do c_move(v) end 把所有人移到鼠标位置。"
+    },
+    {
+     "id": "dst-other-teleport-another-player-to-you",
+     "cat": "other",
+     "title": "把其他玩家移到鼠标处",
+     "en": "Teleport another player to you",
+     "cmd": "c_move(AllPlayers[{{number}}])",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "把指定玩家传送到鼠标光标位置。"
+    },
+    {
+     "id": "dst-other-kill-a-player",
+     "cat": "other",
+     "title": "杀死玩家",
+     "en": "Kill a player",
+     "cmd": "AllPlayers[{{number}}]:PushEvent('death')",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "杀死指定玩家。"
+    },
+    {
+     "id": "dst-other-resurrect-a-player",
+     "cat": "other",
+     "title": "复活玩家",
+     "en": "Resurrect a player",
+     "cmd": "AllPlayers[{{number}}]:PushEvent('respawnfromghost')",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "把指定玩家从鬼魂状态复活。"
+    },
+    {
+     "id": "dst-other-give-creative-mode-to-a-player",
+     "cat": "other",
+     "title": "给玩家创造模式",
+     "en": "Give creative mode to a player",
+     "cmd": "AllPlayers[{{number}}].components.builder:GiveAllRecipes()",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "给指定玩家解锁全部配方（创造模式）。"
+    },
+    {
+     "id": "dst-other-teleport-to-a-player",
+     "cat": "other",
+     "title": "传送到指定玩家",
+     "en": "Teleport to a player",
+     "cmd": "c_goto(AllPlayers[{{number}}])",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "把自己传送到指定编号的玩家处。"
+    },
+    {
+     "id": "dst-other-print-a-list-of-items-in-a-player-s-inventory",
+     "cat": "other",
+     "title": "打印玩家物品栏",
+     "en": "Print a list of items in a player‘s inventory",
+     "cmd": "print(AllPlayers[{{number}}].components.inventory:GetDebugString())",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "打印指定玩家物品栏中每件物品及数量；不包含背包与装备栏。"
+    },
+    {
+     "id": "dst-other-drop-a-player-s-inventory-items",
+     "cat": "other",
+     "title": "丢弃玩家物品栏",
+     "en": "Drop a player's inventory items",
+     "cmd": "AllPlayers[{{number}}].components.inventory:DropEverything()",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "让指定玩家把物品栏里的东西全部丢出。"
+    },
+    {
+     "id": "dst-other-despawn-a-player-s-character-returns-to-selection-screen",
+     "cat": "other",
+     "title": "移除玩家角色",
+     "en": "Despawn a player's character (returns to selection screen for repicking)",
+     "cmd": "c_despawn(AllPlayers[{{number}}])",
+     "p": [
+      {
+       "k": "number",
+       "ph": "玩家编号，如 2"
+      }
+     ],
+     "desc": "删除该玩家角色，回到选人界面重选。注意会同时删除其物品，建议先杀死丢弃物品或先 DropEverything()。"
+    },
+    {
+     "id": "dst-other-despawn-a-player-s-character-returns-to-selection-screen-2",
+     "cat": "other",
+     "title": "按用户名获取玩家",
+     "en": "Despawn a player's character (returns to selection screen for repicking)",
+     "cmd": "UserToPlayer('{{name}}')",
+     "p": [
+      {
+       "k": "name",
+       "ph": "玩家名，如 PlayerA"
+      }
+     ],
+     "desc": "用玩家名代替编号。例：UserToPlayer('PlayerA'):PushEvent('death') 直接杀死名为 PlayerA 的玩家（2016-06-25 起可用）。"
+    },
+    {
+     "id": "dst-world-teleport-to-prefab",
+     "cat": "world",
+     "title": "传送到指定实体",
+     "en": "Teleport to Prefab",
+     "cmd": "c_gonext(\"{{prefab}}\")",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      }
+     ],
+     "desc": "回车后传送到该 prefab 的第一个实例；若存在多个，控制台日志会列出实体编号，再次执行会依次传送到下一个。"
+    },
+    {
+     "id": "dst-world-delete-item-under-mouse",
+     "cat": "world",
+     "title": "删除鼠标下的实体",
+     "en": "Delete Item Under Mouse",
+     "cmd": "ConsoleWorldEntityUnderMouse():Remove()",
+     "desc": "删除鼠标指向的实体。专用服务器上请用下一条 c_select():Remove()。"
+    },
+    {
+     "id": "dst-world-delete-item-under-mouse-2",
+     "cat": "world",
+     "title": "删除鼠标下的实体（专用服）",
+     "en": "Delete Item Under Mouse",
+     "cmd": "c_select():Remove()",
+     "desc": "等价于删除鼠标下实体，专用服务器使用。",
+     "note": "专用服务器"
+    },
+    {
+     "id": "dst-world-delete-all",
+     "cat": "world",
+     "title": "删除所有指定实体",
+     "en": "Delete All",
+     "cmd": "for k,v in pairs(Ents) do if v.prefab == \"{{prefab}}\" then v:Remove() end end",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      }
+     ],
+     "desc": "删除世界中所有该 prefab 的实例，适合清理长期服务器的杂物。"
+    },
+    {
+     "id": "dst-world-reveal-map-self",
+     "cat": "world",
+     "title": "揭示地图（自己）",
+     "en": "Reveal Map - Self",
+     "cmd": "for x=-1600,1600,35 do for y=-1600,1600,35 do ThePlayer.player_classified.MapExplorer:RevealArea(x,0,y) end end",
+     "desc": "揭示自己的地图。仅本地执行，客户端无效。",
+     "note": "仅本地"
+    },
+    {
+     "id": "dst-world-reveal-map-all-players",
+     "cat": "world",
+     "title": "揭示地图（所有玩家）",
+     "en": "Reveal Map - All Players",
+     "cmd": "for k,v in pairs(AllPlayers) do for x=-1600,1600,35 do for y=-1600,1600,35 do v.player_classified.MapExplorer:RevealArea(x,0,y) end end end",
+     "desc": "给所有玩家揭示地图。仅远程执行，客户端无效。",
+     "note": "仅远程"
+    },
+    {
+     "id": "dst-world-skip-time-units-and-update",
+     "cat": "world",
+     "title": "跳过时间单位并更新世界",
+     "en": "Skip time units and update",
+     "cmd": "LongUpdate({{X}})",
+     "p": [
+      {
+       "k": "X",
+       "ph": "时间单位，1 天 = 480"
+      }
+     ],
+     "desc": "跳过 X 个时间单位并对世界物体执行 LongUpdate。每段 30 单位，整天 = LongUpdate(480)，或 LongUpdate(X*TUNING.TOTAL_DAY_TIME)。"
+    },
+    {
+     "id": "dst-world-speed-up-simulation",
+     "cat": "world",
+     "title": "加速模拟",
+     "en": "Speed up simulation",
+     "cmd": "c_speedup()",
+     "desc": "加速世界模拟。部分事件按游戏内经过时间触发，可借此提前；单纯跳过时间则不会提前这些事件。"
+    },
+    {
+     "id": "dst-world-speed-up-simulation-2",
+     "cat": "world",
+     "title": "设置模拟时间倍率",
+     "en": "Speed up simulation",
+     "cmd": "TheSim:SetTimeScale({{X}})",
+     "p": [
+      {
+       "k": "X",
+       "ph": "倍率，1 正常 / 0 暂停"
+      }
+     ],
+     "desc": "把模拟时间倍率设为 X；1 为正常，0 为暂停。注意暂停时无法使用控制台，会导致无法解除暂停。"
+    },
+    {
+     "id": "dst-world-skip-time",
+     "cat": "world",
+     "title": "跳过时间（按天）",
+     "en": "Skip time",
+     "cmd": "TheWorld.net.components.clock:OnUpdate(16*30*{{x}})",
+     "p": [
+      {
+       "k": "x",
+       "ph": "天数，如 4.5"
+      }
+     ],
+     "desc": "跳过 x 天，可填小数（如 16*30*4.5 跳 4.5 天）。数值过大会卡死游戏。也可用 c_skip(x)。",
+     "note": "数值过大会卡死游戏"
+    },
+    {
+     "id": "dst-world-skip-day",
+     "cat": "world",
+     "title": "跳过天数",
+     "en": "Skip Day",
+     "cmd": "c_skip({{num}})",
+     "p": [
+      {
+       "k": "num",
+       "ph": "天数，如 3"
+      }
+     ],
+     "desc": "跳过 num 天。"
+    },
+    {
+     "id": "dst-world-skip-to-the-next-day-cycle",
+     "cat": "world",
+     "title": "跳到下一个白天循环",
+     "en": "Skip to the Next Day Cycle",
+     "cmd": "TheWorld:PushEvent(\"ms_nextcycle\")",
+     "desc": "进入下一天。"
+    },
+    {
+     "id": "dst-world-skip-phase",
+     "cat": "world",
+     "title": "跳过当前时段",
+     "en": "Skip phase",
+     "cmd": "TheWorld:PushEvent(\"ms_nextphase\")",
+     "desc": "跳到下一个昼夜时段（白天/黄昏/夜晚）。"
+    },
+    {
+     "id": "dst-world-set-phase",
+     "cat": "world",
+     "title": "设置昼夜时段",
+     "en": "Set phase",
+     "cmd": "TheWorld:PushEvent(\"ms_setphase\", \"{{phase}}\")",
+     "p": [
+      {
+       "k": "phase",
+       "ph": "day / dusk / night"
+      }
+     ],
+     "desc": "切换到指定时段，PHASE NAME 可填 \"day\"、\"dusk\"、\"night\"。"
+    },
+    {
+     "id": "dst-world-set-segments",
+     "cat": "world",
+     "title": "设置昼夜时段长度",
+     "en": "Set segments",
+     "cmd": "TheWorld:PushEvent(\"ms_setclocksegs\", {day={{x}},dusk={{y}},night={{z}}})",
+     "p": [
+      {
+       "k": "x",
+       "ph": "白天段数，如 14"
+      },
+      {
+       "k": "y",
+       "ph": "黄昏段数，如 1"
+      },
+      {
+       "k": "z",
+       "ph": "夜晚段数，如 1"
+      }
+     ],
+     "desc": "设置各时段段数，x+y+z 超过 16 会报错。第二天会重置。例：{day=14,dusk=1,night=1}。",
+     "note": "次日重置"
+    },
+    {
+     "id": "dst-world-skip-to-the-next-nightmare-cycle",
+     "cat": "world",
+     "title": "跳到下一个噩梦循环",
+     "en": "Skip to the Next Nightmare Cycle",
+     "cmd": "TheWorld:PushEvent(\"ms_nextnightmarecycle\")",
+     "desc": "跳到下一个噩梦循环。"
+    },
+    {
+     "id": "dst-world-skip-nightmare-phase",
+     "cat": "world",
+     "title": "跳过噩梦阶段",
+     "en": "Skip nightmare phase",
+     "cmd": "TheWorld:PushEvent(\"ms_nextnightmarephase\")",
+     "desc": "跳过当前噩梦循环阶段。"
+    },
+    {
+     "id": "dst-world-set-nightmare-phase",
+     "cat": "world",
+     "title": "设置噩梦阶段",
+     "en": "Set nightmare phase",
+     "cmd": "TheWorld:PushEvent(\"ms_setnightmarephase\", \"{{phase}}\")",
+     "p": [
+      {
+       "k": "phase",
+       "ph": "calm / warn / wild / dawn"
+      }
+     ],
+     "desc": "切换到指定噩梦阶段：PHASE NAME 可填 \"calm\"、\"warn\"、\"wild\"、\"dawn\"。"
+    },
+    {
+     "id": "dst-world-set-nightmare-segments",
+     "cat": "world",
+     "title": "设置噩梦段长度",
+     "en": "Set nightmare segments",
+     "cmd": "TheWorld:PushEvent(\"ms_setnightmaresegs\", {calm={{A}},warn={{B}},wild={{C}},dawn={{D}}})",
+     "p": [
+      {
+       "k": "A",
+       "ph": "calm 段数，如 12"
+      },
+      {
+       "k": "B",
+       "ph": "warn 段数，如 3"
+      },
+      {
+       "k": "C",
+       "ph": "wild 段数，如 5"
+      },
+      {
+       "k": "D",
+       "ph": "dawn 段数，如 2"
+      }
+     ],
+     "desc": "设置噩梦循环各阶段长度（不会在下一循环重置）。游戏默认：{calm=12,warn=3,wild=5,dawn=2}。"
+    },
+    {
+     "id": "dst-world-lock-nightmare-phase",
+     "cat": "world",
+     "title": "锁定噩梦阶段",
+     "en": "Lock nightmare phase",
+     "cmd": "TheWorld:PushEvent(\"ms_locknightmarephase\", \"{{phase}}\")",
+     "p": [
+      {
+       "k": "phase",
+       "ph": "calm / warn / wild / dawn"
+      }
+     ],
+     "desc": "锁定在指定噩梦阶段：\"calm\"、\"warn\"、\"wild\" 或 \"dawn\"。"
+    },
+    {
+     "id": "dst-world-stop-locking-nightmare-phase",
+     "cat": "world",
+     "title": "解除噩梦阶段锁定",
+     "en": "Stop locking nightmare phase",
+     "cmd": "TheWorld:PushEvent(\"ms_locknightmarephase\")",
+     "desc": "取消噩梦阶段锁定。"
+    },
+    {
+     "id": "dst-world-set-season-segments",
+     "cat": "world",
+     "title": "设置季节昼夜段",
+     "en": "Set season segments",
+     "cmd": "TheWorld:PushEvent(\"ms_setseasonclocksegs\", {summer={day={{sx}},dusk={{sy}},night={{sz}}}, winter={day={{wx}},dusk={{wy}},night={{wz}}})",
+     "p": [
+      {
+       "k": "sx",
+       "ph": "夏·白天，如 14"
+      },
+      {
+       "k": "sy",
+       "ph": "夏·黄昏，如 1"
+      },
+      {
+       "k": "sz",
+       "ph": "夏·夜晚，如 1"
+      },
+      {
+       "k": "wx",
+       "ph": "冬·白天，如 13"
+      },
+      {
+       "k": "wy",
+       "ph": "冬·黄昏，如 1"
+      },
+      {
+       "k": "wz",
+       "ph": "冬·夜晚，如 2"
+      }
+     ],
+     "desc": "设置各季节昼夜段数，总和超过 16 报错。与 ms_setclocksegs 不同，此项永久生效。"
+    },
+    {
+     "id": "dst-world-set-season-lengths",
+     "cat": "world",
+     "title": "设置季节长度",
+     "en": "Set season lengths",
+     "cmd": "TheWorld:PushEvent(\"ms_setseasonlength\", {season=\"{{season}}\", length={{length}}})",
+     "p": [
+      {
+       "k": "season",
+       "ph": "autumn / winter / spring / summer"
+      },
+      {
+       "k": "length",
+       "ph": "天数，如 15"
+      }
+     ],
+     "desc": "设置季节的天数长度。"
+    },
+    {
+     "id": "dst-world-start-autumn",
+     "cat": "world",
+     "title": "开始秋季",
+     "en": "Start Autumn",
+     "cmd": "TheWorld:PushEvent(\"ms_setseason\", \"autumn\")",
+     "desc": "切换到秋季。"
+    },
+    {
+     "id": "dst-world-start-winter",
+     "cat": "world",
+     "title": "开始冬季",
+     "en": "Start Winter",
+     "cmd": "TheWorld:PushEvent(\"ms_setseason\", \"winter\")",
+     "desc": "切换到冬季。"
+    },
+    {
+     "id": "dst-world-start-spring",
+     "cat": "world",
+     "title": "开始春季",
+     "en": "Start Spring",
+     "cmd": "TheWorld:PushEvent(\"ms_setseason\", \"spring\")",
+     "desc": "切换到春季。"
+    },
+    {
+     "id": "dst-world-start-summer",
+     "cat": "world",
+     "title": "开始夏季",
+     "en": "Start Summer",
+     "cmd": "TheWorld:PushEvent(\"ms_setseason\", \"summer\")",
+     "desc": "切换到夏季。"
+    },
+    {
+     "id": "dst-world-start-rain",
+     "cat": "world",
+     "title": "开始下雨",
+     "en": "Start Rain",
+     "cmd": "TheWorld:PushEvent(\"ms_forceprecipitation\")",
+     "desc": "强制开始降雨。"
+    },
+    {
+     "id": "dst-world-stop-rain",
+     "cat": "world",
+     "title": "停止下雨",
+     "en": "Stop Rain",
+     "cmd": "TheWorld:PushEvent(\"ms_forceprecipitation\", false)",
+     "desc": "停止降雨，也包括青蛙雨。"
+    },
+    {
+     "id": "dst-world-do-lightning-strike",
+     "cat": "world",
+     "title": "雷击（鼠标位置）",
+     "en": "Do Lightning Strike",
+     "cmd": "TheWorld:PushEvent(\"ms_sendlightningstrike\", ConsoleWorldPosition())",
+     "desc": "在鼠标位置劈下闪电；附近有避雷针时会打在避雷针上。"
+    },
+    {
+     "id": "dst-world-start-lunar-hail",
+     "cat": "world",
+     "title": "开始月雹",
+     "en": "Start Lunar Hail",
+     "cmd": "TheWorld:PushEvent(\"ms_startlunarhail\")",
+     "desc": "开始月雹（Lunar Hail）。"
+    },
+    {
+     "id": "dst-world-meteor-strike",
+     "cat": "world",
+     "title": "陨石打击",
+     "en": "Meteor Strike",
+     "cmd": "c_spawn(\"shadowmeteor\", 1)",
+     "desc": "在鼠标位置降下陨石，随机生成不同岩石。"
+    },
+    {
+     "id": "dst-world-spawn-rift",
+     "cat": "world",
+     "title": "生成裂隙",
+     "en": "Spawn Rift",
+     "cmd": "c_spawnrift()",
+     "desc": "在鼠标位置生成裂隙，会根据所在位置自动选择正确的类型。",
+     "note": "可能引起崩溃"
+    },
+    {
+     "id": "dst-world-activate-all-events",
+     "cat": "world",
+     "title": "激活所有活动",
+     "en": "Activate all Events",
+     "cmd": "for k, v in pairs(SPECIAL_EVENTS) do if v ~= SPECIAL_EVENTS.NONE then local tech = TECH[k] if tech ~= nil then tech.SCIENCE = 0 end end end function IsSpecialEventActive(event) return true end",
+     "desc": "同时激活所有活动。若建世界时活动设为 Auto 则无效。"
+    },
+    {
+     "id": "dst-world-measure-distance",
+     "cat": "world",
+     "title": "测量距离",
+     "en": "Measure Distance",
+     "cmd": "print(math.sqrt(ThePlayer:GetDistanceSqToInst(ConsoleWorldEntityUnderMouse())))",
+     "desc": "把玩家到鼠标所指物体的距离打印到控制台日志（默认 Ctrl + L 显示）。"
+    },
+    {
+     "id": "dst-network-kick-ban-a-player-kick",
+     "cat": "network",
+     "title": "踢出玩家",
+     "en": "Kick/Ban a player",
+     "cmd": "TheNet:Kick({{userid}})",
+     "p": [
+      {
+       "k": "userid",
+       "ph": "userid，如 \"KU_AABBCCDD\""
+      }
+     ],
+     "desc": "把指定玩家踢出服务器。userid 可从 AllPlayers 获取，例如 AllPlayers[2].userid 或 \"KU_AABBCCDD\"。用记分板操作更简单。"
+    },
+    {
+     "id": "dst-network-kick-ban-a-player-ban",
+     "cat": "network",
+     "title": "封禁玩家",
+     "en": "Kick/Ban a player",
+     "cmd": "TheNet:Ban({{userid}})",
+     "p": [
+      {
+       "k": "userid",
+       "ph": "userid，如 \"KU_AABBCCDD\""
+      }
+     ],
+     "desc": "封禁指定玩家。userid 可从 AllPlayers 获取，例如 TheNet:Ban(AllPlayers[2].userid) 或 TheNet:Ban(\"KU_AABBCCDD\")。用记分板操作更简单。"
+    },
+    {
+     "id": "dst-network-temporarily-ban-a-player",
+     "cat": "network",
+     "title": "临时封禁玩家",
+     "en": "Temporarily Ban a player",
+     "cmd": "TheNet:BanForTime(\"{{userid}}\",{{seconds}})",
+     "p": [
+      {
+       "k": "userid",
+       "ph": "KU id，如 KU_aabbccdd"
+      },
+      {
+       "k": "seconds",
+       "ph": "秒数，如 120"
+      }
+     ],
+     "desc": "按 KU id 临时封禁指定秒数，例：TheNet:BanForTime(\"KU_aabbccdd\", 120)。若开启多层世界（洞穴+地表）需在两个服务器都执行。"
+    },
+    {
+     "id": "dst-network-connect-to-a-server-nopass",
+     "cat": "network",
+     "title": "直连服务器（无密码）",
+     "en": "Connect to a server",
+     "cmd": "c_connect(\"{{ip}}\", {{port}})",
+     "p": [
+      {
+       "k": "ip",
+       "ph": "IP 地址，如 10.0.0.8"
+      },
+      {
+       "k": "port",
+       "ph": "端口，默认 10999",
+       "val": "10999"
+      }
+     ],
+     "desc": "常规连接失败时可直接连 IP。默认端口 10999；无密码可省略密码参数。例：c_connect(\"10.0.0.8\", 10999)。"
+    },
+    {
+     "id": "dst-network-connect-to-a-server-pass",
+     "cat": "network",
+     "title": "直连服务器（带密码）",
+     "en": "Connect to a server",
+     "cmd": "c_connect(\"{{ip}}\", {{port}}, \"{{password}}\")",
+     "p": [
+      {
+       "k": "ip",
+       "ph": "IP 地址，如 10.0.0.8"
+      },
+      {
+       "k": "port",
+       "ph": "端口，默认 10999",
+       "val": "10999"
+      },
+      {
+       "k": "password",
+       "ph": "服务器密码"
+      }
+     ],
+     "desc": "常规连接失败时可直接连 IP。默认端口 10999；无密码可省略密码参数。例：c_connect(\"10.0.0.8\", 10999)。"
+    },
+    {
+     "id": "dst-network-reload-the-world",
+     "cat": "network",
+     "title": "重载世界（不保存）",
+     "en": "Reload the world",
+     "cmd": "c_reset()",
+     "desc": "不保存直接重载世界。客户端执行可能导致崩溃（除非作为远程命令发送）。"
+    },
+    {
+     "id": "dst-network-regenerate-the-world",
+     "cat": "network",
+     "title": "重新生成世界",
+     "en": "Regenerate the world",
+     "cmd": "c_regenerateworld()",
+     "desc": "重新生成世界中的指定物品。"
+    },
+    {
+     "id": "dst-network-regenerate-a-world-shard",
+     "cat": "network",
+     "title": "重新生成世界分片",
+     "en": "Regenerate a world shard",
+     "cmd": "c_regenerateshard()",
+     "desc": "重新生成当前分片（shard）中的指定物品。"
+    },
+    {
+     "id": "dst-network-save-the-server",
+     "cat": "network",
+     "title": "保存服务器",
+     "en": "Save the server",
+     "cmd": "c_save()",
+     "desc": "立即强制服务器存档（服务器通常在夜晚结束时自动存档）。"
+    },
+    {
+     "id": "dst-network-shut-down-the-server-save",
+     "cat": "network",
+     "title": "关闭服务器（保存后关闭）",
+     "en": "Shut down the server",
+     "cmd": "c_shutdown(true)",
+     "desc": "true = 保存后关闭（默认）。c_shutdown() 等同 c_shutdown(true)。"
+    },
+    {
+     "id": "dst-network-shut-down-the-server-nosave",
+     "cat": "network",
+     "title": "关闭服务器（不保存退出）",
+     "en": "Shut down the server",
+     "cmd": "c_shutdown(false)",
+     "desc": "false = 不保存直接退出。"
+    },
+    {
+     "id": "dst-network-roll-back-the-server",
+     "cat": "network",
+     "title": "回滚服务器",
+     "en": "Roll back the server",
+     "cmd": "c_rollback({{count}})",
+     "p": [
+      {
+       "k": "count",
+       "ph": "回滚次数，默认 1",
+       "val": "1"
+      }
+     ],
+     "desc": "按存档次数回滚：c_rollback() 回滚 1 次，c_rollback(3) 回滚 3 次。"
+    },
+    {
+     "id": "dst-network-enable-disable-new-player-joining-allow",
+     "cat": "network",
+     "title": "允许新玩家加入",
+     "en": "Enable/Disable new player joining",
+     "cmd": "TheNet:SetAllowIncomingConnections(true)",
+     "desc": "设为 true（默认）：允许其他玩家加入服务器。"
+    },
+    {
+     "id": "dst-network-enable-disable-new-player-joining-deny",
+     "cat": "network",
+     "title": "禁止新玩家加入",
+     "en": "Enable/Disable new player joining",
+     "cmd": "TheNet:SetAllowIncomingConnections(false)",
+     "desc": "设为 false：阻止任何人加入服务器。"
+    },
+    {
+     "id": "dst-network-make-a-server-announcement-for-dedicated-server-console",
+     "cat": "network",
+     "title": "服务器公告",
+     "en": "Make a server announcement (for dedicated server console)",
+     "cmd": "c_announce(\"{{msg}}\")",
+     "p": [
+      {
+       "k": "msg",
+       "ph": "公告内容"
+      }
+     ],
+     "desc": "用于专用服务器控制台，公告关服/重启信息，避免玩家无预警掉线。",
+     "note": "专用服务器"
+    },
+    {
+     "id": "dst-network-stop-a-vote",
+     "cat": "network",
+     "title": "停止投票",
+     "en": "Stop a vote",
+     "cmd": "c_stopvote()",
+     "desc": "结束正在进行的投票。"
+    },
+    {
+     "id": "dst-misc-change-something-s-length-width-and-height",
+     "cat": "misc",
+     "title": "缩放鼠标下物体",
+     "en": "Change something's length, width, and height",
+     "cmd": "c_select().Transform:SetScale({{x}}, {{y}}, {{z}})",
+     "p": [
+      {
+       "k": "x",
+       "ph": "宽 X，如 2"
+      },
+      {
+       "k": "y",
+       "ph": "高 Y，如 2"
+      },
+      {
+       "k": "z",
+       "ph": "深 Z，如 2"
+      }
+     ],
+     "desc": "设置鼠标所指实体的缩放（X 为宽、Y 为高，Z 为深）。仅本地视觉，其他玩家看不到。想等比放大需 x、y 填相同数值。",
+     "note": "仅本地视觉"
+    },
+    {
+     "id": "dst-misc-clear-the-morgue",
+     "cat": "misc",
+     "title": "清空停尸房",
+     "en": "Clear the morgue",
+     "cmd": "ErasePersistentString(\"morgue\")",
+     "desc": "清空死亡记录（停尸房）。需要关闭并重开游戏才生效。"
+    },
+    {
+     "id": "dst-misc-count-the-number-of-something-in-the-entire-world-and-re",
+     "cat": "misc",
+     "title": "统计数量并让角色说出",
+     "en": "Count the number of something in the entire world, and return the value to your character",
+     "cmd": "ThePlayer.components.talker:Say(tostring(c_countprefabs(\"{{prefab}}\")))",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      }
+     ],
+     "desc": "需远程执行。统计全世界指定 prefab 的数量，并像角色说话一样显示出来。",
+     "note": "远程执行"
+    },
+    {
+     "id": "dst-misc-count-the-number-of-something-in-the-world",
+     "cat": "misc",
+     "title": "统计世界中某物数量",
+     "en": "Count the number of something in the world",
+     "cmd": "c_countprefabs(\"{{prefab}}\")",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      }
+     ],
+     "desc": "本地执行只统计当前活动区域；远程执行统计全世界，结果打印到服务器控制台。"
+    },
+    {
+     "id": "dst-misc-spawn-wormhole",
+     "cat": "misc",
+     "title": "生成虫洞（步骤 1）",
+     "en": "Spawn Wormhole",
+     "cmd": "worm1 = c_spawn(\"wormhole\")",
+     "desc": "生成虫洞 1，并把实体保存在变量 worm1。",
+     "note": "多条命令可用 ; 连接一次执行"
+    },
+    {
+     "id": "dst-misc-spawn-wormhole-2",
+     "cat": "misc",
+     "title": "生成虫洞（步骤 2）",
+     "en": "Spawn Wormhole",
+     "cmd": "worm2 = c_spawn(\"wormhole\")",
+     "desc": "生成虫洞 2，保存为 worm2。",
+     "note": "多条命令可用 ; 连接一次执行"
+    },
+    {
+     "id": "dst-misc-spawn-wormhole-3",
+     "cat": "misc",
+     "title": "生成虫洞（步骤 3）",
+     "en": "Spawn Wormhole",
+     "cmd": "worm1.components.teleporter.targetTeleporter = worm2",
+     "desc": "让虫洞 1 通向虫洞 2。"
+    },
+    {
+     "id": "dst-misc-spawn-wormhole-4",
+     "cat": "misc",
+     "title": "生成虫洞（步骤 4）",
+     "en": "Spawn Wormhole",
+     "cmd": "worm2.components.teleporter.targetTeleporter = worm1",
+     "desc": "让虫洞 2 反向通向虫洞 1，完成双向连接。"
+    },
+    {
+     "id": "dst-misc-wormhole-allinone",
+     "cat": "misc",
+     "title": "生成虫洞（一步完成）",
+     "en": "Spawn Wormhole",
+     "cmd": "worm1 = c_spawn(\"wormhole\"); worm2 = c_spawn(\"wormhole\"); worm1.components.teleporter.targetTeleporter = worm2; worm2.components.teleporter.targetTeleporter = worm1",
+     "desc": "把 4 步用 ; 连成一条命令，一次执行完成双向虫洞连接。",
+     "note": "多条命令可用 ; 连接一次执行"
+    },
+    {
+     "id": "dst-misc-spawn-a-domesticated-beefalo",
+     "cat": "misc",
+     "title": "生成驯化皮弗娄牛",
+     "en": "Spawn a Domesticated Beefalo",
+     "cmd": "function spawn_beef(tendency) local beef = c_spawn(\"beefalo\"); beef.components.hunger:DoDelta(400); beef.components.domesticatable:DeltaTendency(tendency, 1); beef:SetTendency(); beef.components.domesticatable.domestication = 1; beef.components.domesticatable:BecomeDomesticated(); end",
+     "desc": "先执行本行定义函数，再输入 spawn_beef(\"DEFAULT\")。倾向可替换为 \"RIDER\"、\"ORNERY\"、\"PUDGY\"。"
+    },
+    {
+     "id": "dst-misc-spawn-a-domesticated-beefalo-2",
+     "cat": "misc",
+     "title": "生成驯化皮弗娄牛（调用）",
+     "en": "Spawn a Domesticated Beefalo",
+     "cmd": "spawn_beef(\"{{tendency}}\")",
+     "p": [
+      {
+       "k": "tendency",
+       "ph": "DEFAULT / RIDER / ORNERY / PUDGY",
+       "val": "DEFAULT"
+      }
+     ],
+     "desc": "调用上一条定义的函数生成驯化牛（默认倾向）；也可用 RIDER / ORNERY / PUDGY。"
+    },
+    {
+     "id": "dst-misc-teleport-items-to-the-player",
+     "cat": "misc",
+     "title": "传送最近的指定物体到玩家",
+     "en": "Teleport Items to the player",
+     "cmd": "c_find(\"{{prefab}}\").Transform:SetPosition(AllPlayers[{{player}}]:GetPosition():Get())",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 flower"
+      },
+      {
+       "k": "player",
+       "ph": "玩家编号，默认 1",
+       "val": "1"
+      }
+     ],
+     "desc": "把最近的指定 prefab（示例为花）传送到 1 号玩家位置。"
+    },
+    {
+     "id": "dst-misc-alter-player-size",
+     "cat": "misc",
+     "title": "改变玩家大小",
+     "en": "Alter player size",
+     "cmd": "ThePlayer.Transform:SetScale({{scale}},{{scale}},{{scale}})",
+     "p": [
+      {
+       "k": "scale",
+       "ph": "缩放倍率，如 2"
+      }
+     ],
+     "desc": "设置玩家自身的缩放比例。"
+    },
+    {
+     "id": "dst-misc-alter-size-of-prefab-under-mouse",
+     "cat": "misc",
+     "title": "改变鼠标下物体大小",
+     "en": "Alter size of prefab under mouse",
+     "cmd": "c_select().Transform:SetScale({{scale}},{{scale}},{{scale}})",
+     "p": [
+      {
+       "k": "scale",
+       "ph": "缩放倍率，如 2"
+      }
+     ],
+     "desc": "设置鼠标所指物体的缩放比例。"
+    },
+    {
+     "id": "dst-misc-alter-player-color-transparency",
+     "cat": "misc",
+     "title": "改变玩家颜色/透明度",
+     "en": "Alter player color/transparency",
+     "cmd": "ThePlayer.AnimState:SetMultColour({{r}},{{g}},{{b}},{{a}})",
+     "p": [
+      {
+       "k": "r",
+       "ph": "红 0~1，如 1"
+      },
+      {
+       "k": "g",
+       "ph": "绿 0~1，如 1"
+      },
+      {
+       "k": "b",
+       "ph": "蓝 0~1，如 1"
+      },
+      {
+       "k": "a",
+       "ph": "透明度 0~1，默认 1",
+       "val": "1"
+      }
+     ],
+     "desc": "设置玩家颜色与透明度（RGBA，0~1）。"
+    },
+    {
+     "id": "dst-misc-alter-color-transparency-of-prefab-under-mouse",
+     "cat": "misc",
+     "title": "改变鼠标下物体颜色/透明度",
+     "en": "Alter color/transparency of prefab under mouse",
+     "cmd": "c_select().AnimState:SetMultColour({{r}},{{g}},{{b}},{{a}})",
+     "p": [
+      {
+       "k": "r",
+       "ph": "红 0~1，如 1"
+      },
+      {
+       "k": "g",
+       "ph": "绿 0~1，如 1"
+      },
+      {
+       "k": "b",
+       "ph": "蓝 0~1，如 1"
+      },
+      {
+       "k": "a",
+       "ph": "透明度 0~1，默认 1",
+       "val": "1"
+      }
+     ],
+     "desc": "设置鼠标所指物体的颜色与透明度（RGBA）。"
+    },
+    {
+     "id": "dst-misc-makes-prefab-under-mouse-pick-up-able",
+     "cat": "misc",
+     "title": "让鼠标下物体可拾取",
+     "en": "Makes prefab under mouse pick-up-able",
+     "cmd": "c_select():AddComponent(\"inventoryitem\")",
+     "desc": "给鼠标所指物体添加可拾取组件。开启模组时通常会导致崩溃；拾取玩家会让对方游戏崩溃。",
+     "note": "有模组时易崩溃"
+    },
+    {
+     "id": "dst-misc-change-a-character-s-body-face-hand-and-other",
+     "cat": "misc",
+     "title": "更换角色身体部件",
+     "en": "Change a character's body, face, hand and other",
+     "cmd": "for k,v in pairs(Ents) do if v.AnimState and v.AnimState:GetBuild() == \"{{char}}\" then v.AnimState:OverrideSymbol(\"{{part}}\", \"{{char2}}\",\"{{part}}\") end end",
+     "p": [
+      {
+       "k": "char",
+       "ph": "原角色 prefab，如 wilson"
+      },
+      {
+       "k": "part",
+       "ph": "部位，如 headbase"
+      },
+      {
+       "k": "char2",
+       "ph": "目标角色 prefab，如 webber"
+      }
+     ],
+     "desc": "把某角色的部件替换成另一角色的。角色名用 prefab 名（如 webber/wilson/wx78；麦斯威尔用 waxwell，薇格弗德用 wathgrithr）。可替换部位：arm_lower、arm_upper、arm_upper_skin、cheeks、face、foot、hair、hair_hat、hairpigtails、hairfront、hand、headbase、headbase_hat、leg、skirt、tail、torso（两处 bodypart 填相同值）。"
+    },
+    {
+     "id": "dst-misc-fully-unlock-the-scrapbook",
+     "cat": "misc",
+     "title": "解锁全部剪贴簿",
+     "en": "Fully unlock the scrapbook",
+     "cmd": "TheScrapbookPartitions:DebugUnlockEverything()",
+     "desc": "完全解锁剪贴簿（Scrapbook）。"
+    },
+    {
+     "id": "dst-misc-reset-ancient-gateway-key-cooldown",
+     "cat": "misc",
+     "title": "重置远古大门冷却",
+     "en": "Reset Ancient Gateway Key cooldown",
+     "cmd": "c_find(\"atrium_gate\").components.worldsettingstimer:SetTimeLeft(\"cooldown\", 0)",
+     "desc": "把远古大门（atrium_gate）的冷却时间清零。"
+    },
+    {
+     "id": "dst-misc-reset-the-sanctum",
+     "cat": "misc",
+     "title": "重置圣所",
+     "en": "Reset the Sanctum",
+     "cmd": "TheWorld:PushEvent(\"resetvault\")",
+     "desc": "重置圣所（Sanctum）事件。"
+    }
+   ]
+  },
+  "sp": {
+   "label": "单机版命令",
+   "cats": [
+    {
+     "k": "simple",
+     "label": "简单命令"
+    },
+    {
+     "k": "player",
+     "label": "玩家命令"
+    },
+    {
+     "k": "world",
+     "label": "世界命令"
+    },
+    {
+     "k": "profile",
+     "label": "角色档案"
+    },
+    {
+     "k": "misc",
+     "label": "杂项命令"
+    }
+   ],
+   "items": [
+    {
+     "id": "sp-simple-spawn-prefab",
+     "cat": "simple",
+     "title": "生成实体",
+     "en": "Spawn prefab",
+     "cmd": "c_spawn(\"{{prefab}}\", {{amount}})",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      },
+      {
+       "k": "amount",
+       "ph": "数量，默认1",
+       "val": "1"
+      }
+     ],
+     "desc": "DebugSpawn 的改进版，在鼠标位置生成指定数量的 prefab。"
+    },
+    {
+     "id": "sp-simple-give-item",
+     "cat": "simple",
+     "title": "获得物品",
+     "en": "Give Item",
+     "cmd": "c_give(\"{{prefab}}\", {{amount}})",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      },
+      {
+       "k": "amount",
+       "ph": "数量，默认1",
+       "val": "1"
+      }
+     ],
+     "desc": "在物品栏中生成指定数量的物品。仅对能放入物品栏的物品与背包有效。"
+    },
+    {
+     "id": "sp-simple-scenario-not-tested",
+     "cat": "simple",
+     "title": "运行场景脚本（未测试）",
+     "en": "Scenario (Not tested)",
+     "cmd": "c_doscenario({{scenario}})",
+     "p": [
+      {
+       "k": "scenario",
+       "ph": "场景脚本名"
+      }
+     ],
+     "desc": "对选中对象应用场景脚本并运行。",
+     "note": "原文标注“未测试”"
+    },
+    {
+     "id": "sp-simple-health",
+     "cat": "simple",
+     "title": "设置生命值",
+     "en": "Health",
+     "cmd": "c_sethealth({{percent}})",
+     "p": [
+      {
+       "k": "percent",
+       "ph": "小数，0.9 = 90%"
+      }
+     ],
+     "desc": "把生命设为指定百分比。用小数：0.90 = 90%。"
+    },
+    {
+     "id": "sp-simple-sanity",
+     "cat": "simple",
+     "title": "设置理智值",
+     "en": "Sanity",
+     "cmd": "c_setsanity({{percent}})",
+     "p": [
+      {
+       "k": "percent",
+       "ph": "小数，0.9 = 90%"
+      }
+     ],
+     "desc": "把理智设为指定百分比。用小数：0.90 = 90%。"
+    },
+    {
+     "id": "sp-simple-hunger",
+     "cat": "simple",
+     "title": "设置饥饿值",
+     "en": "Hunger",
+     "cmd": "c_sethunger({{percent}})",
+     "p": [
+      {
+       "k": "percent",
+       "ph": "小数，0.9 = 90%"
+      }
+     ],
+     "desc": "把饥饿设为指定百分比。用小数：0.90 = 90%。"
+    },
+    {
+     "id": "sp-simple-god-mode-god",
+     "cat": "simple",
+     "title": "上帝模式",
+     "en": "God Mode",
+     "cmd": "c_godmode()",
+     "desc": "被攻击不再消耗理智/饥饿/生命。穿过虫洞、睡觉、传送、进出洞穴、吃曼德拉草、死亡复活或大量使用复杂命令后需要重新开关。（哈姆雷特里进出室内不失效，但被 BFB 带走会失效。）",
+     "note": "传送/死亡后需重开"
+    },
+    {
+     "id": "sp-simple-god-mode-supergod",
+     "cat": "simple",
+     "title": "超级上帝模式",
+     "en": "God Mode",
+     "cmd": "c_supergodmode()",
+     "desc": "被攻击不再消耗理智/饥饿/生命。穿过虫洞、睡觉、传送、进出洞穴、吃曼德拉草、死亡复活或大量使用复杂命令后需要重新开关。（哈姆雷特里进出室内不失效，但被 BFB 带走会失效。）",
+     "note": "传送/死亡后需重开"
+    },
+    {
+     "id": "sp-simple-save-the-game",
+     "cat": "simple",
+     "title": "保存游戏",
+     "en": "Save the game",
+     "cmd": "c_save()",
+     "desc": "保存当前游戏。"
+    },
+    {
+     "id": "sp-simple-rollback",
+     "cat": "simple",
+     "title": "回滚/重载前端",
+     "en": "Rollback",
+     "cmd": "c_reset()",
+     "desc": "回滚到上一次存档 / 重载前端界面。"
+    },
+    {
+     "id": "sp-simple-reload",
+     "cat": "simple",
+     "title": "重载",
+     "en": "Reload",
+     "cmd": "c_reload()",
+     "desc": "重新载入。"
+    },
+    {
+     "id": "sp-simple-regenerate-world-cur",
+     "cat": "simple",
+     "title": "重新生成当前世界",
+     "en": "Regenerate world",
+     "cmd": "c_regeneratecurrentworld()",
+     "desc": "重新生成当前存档位中的当前世界。"
+    },
+    {
+     "id": "sp-simple-regenerate-world-all",
+     "cat": "simple",
+     "title": "重新生成全部世界",
+     "en": "Regenerate world",
+     "cmd": "c_regenerateallworlds()",
+     "desc": "重新生成当前存档位中的全部世界。"
+    },
+    {
+     "id": "sp-simple-regenerate-cave",
+     "cat": "simple",
+     "title": "重新生成洞穴",
+     "en": "Regenerate cave",
+     "cmd": "c_regeneratecave()",
+     "desc": "把鼠标悬停在洞穴入口上执行，重新生成洞穴。"
+    },
+    {
+     "id": "sp-simple-set-running-speed",
+     "cat": "simple",
+     "title": "设置奔跑速度",
+     "en": "Set running speed",
+     "cmd": "c_speed({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "跑速：1 标准，40 可穿墙"
+      }
+     ],
+     "desc": "标准跑速为 1。10 略快；40 可以穿墙并在水面上行走。"
+    },
+    {
+     "id": "sp-simple-set-running-speed-don-t-starve-together",
+     "cat": "simple",
+     "title": "设置移速倍率（联机版命令）",
+     "en": "Set running speed (Don't Starve Together)",
+     "cmd": "c_speedmult({{multiplier}})",
+     "p": [
+      {
+       "k": "multiplier",
+       "ph": "倍率，如 2"
+      }
+     ],
+     "desc": "作用同上，用于《饥荒联机版》。",
+     "note": "原文标注为 DST 命令"
+    },
+    {
+     "id": "sp-simple-change-chester-snow",
+     "cat": "simple",
+     "title": "切斯特：雪形态",
+     "en": "Change chester",
+     "cmd": "c_find(\"chester\"):OnPreLoad({ChesterState = \"SNOW\"})",
+     "desc": "把切斯特切换为雪形态（\"SNOW\"）。"
+    },
+    {
+     "id": "sp-simple-change-chester-shadow",
+     "cat": "simple",
+     "title": "切斯特：暗影形态",
+     "en": "Change chester",
+     "cmd": "c_find(\"chester\"):OnPreLoad({ChesterState = \"SHADOW\"})",
+     "desc": "把切斯特切换为暗影形态（\"SHADOW\"）。"
+    },
+    {
+     "id": "sp-player-hide-and-show-hud-hide",
+     "cat": "player",
+     "title": "隐藏 HUD",
+     "en": "Hide and show HUD",
+     "cmd": "GetPlayer().HUD:Hide()",
+     "desc": "隐藏或显示完整的游戏 HUD（隐藏后可再显示）。"
+    },
+    {
+     "id": "sp-player-hide-and-show-hud-show",
+     "cat": "player",
+     "title": "显示 HUD",
+     "en": "Hide and show HUD",
+     "cmd": "GetPlayer().HUD:Show()",
+     "desc": "隐藏或显示完整的游戏 HUD（隐藏后可再显示）。"
+    },
+    {
+     "id": "sp-player-creative-mode-free",
+     "cat": "player",
+     "title": "创造模式",
+     "en": "Creative mode",
+     "cmd": "c_freecrafting()",
+     "desc": "免费制作一切，包括从未制作过的物品。切换关卡后需重新输入。"
+    },
+    {
+     "id": "sp-player-creative-mode-give",
+     "cat": "player",
+     "title": "创造模式（备用写法）",
+     "en": "Creative mode",
+     "cmd": "GetPlayer().components.builder:GiveAllRecipes()",
+     "desc": "解锁全部配方，等同于创造模式。"
+    },
+    {
+     "id": "sp-player-maximum-health",
+     "cat": "player",
+     "title": "最大生命",
+     "en": "Maximum health",
+     "cmd": "GetPlayer().components.health:SetMaxHealth({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "生命上限数值"
+      }
+     ],
+     "desc": "修改角色的生命上限。"
+    },
+    {
+     "id": "sp-player-maximum-sanity",
+     "cat": "player",
+     "title": "最大理智",
+     "en": "Maximum sanity",
+     "cmd": "GetPlayer().components.sanity:SetMax({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "理智上限数值"
+      }
+     ],
+     "desc": "修改角色的理智上限。"
+    },
+    {
+     "id": "sp-player-maximum-hunger",
+     "cat": "player",
+     "title": "最大饥饿",
+     "en": "Maximum hunger",
+     "cmd": "GetPlayer().components.hunger:SetMax({{value}})",
+     "p": [
+      {
+       "k": "value",
+       "ph": "饥饿上限数值"
+      }
+     ],
+     "desc": "修改角色的饥饿上限。"
+    },
+    {
+     "id": "sp-player-pause-hunger",
+     "cat": "player",
+     "title": "暂停饥饿",
+     "en": "Pause hunger",
+     "cmd": "GetPlayer().components.hunger:Pause(true)",
+     "desc": "角色不再饥饿。"
+    },
+    {
+     "id": "sp-player-werebeaver",
+     "cat": "player",
+     "title": "变身海狸",
+     "en": "Werebeaver",
+     "cmd": "GetPlayer().components.beaverness:SetPercent(1)",
+     "desc": "把伍迪变成海狸。",
+     "note": "角色：伍迪"
+    },
+    {
+     "id": "sp-world-teleport-to-prefab-gonext",
+     "cat": "world",
+     "title": "传送到指定实体",
+     "en": "Teleport to Prefab",
+     "cmd": "c_gonext(\"{{prefab}}\")",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 pigman"
+      }
+     ],
+     "desc": "传送到该 prefab 的第一个实例；存在多个时会在控制台列出实体编号，重复执行依次传送。"
+    },
+    {
+     "id": "sp-world-teleport-to-prefab-warp",
+     "cat": "world",
+     "title": "传送到指定实体（备用写法）",
+     "en": "Teleport to Prefab",
+     "cmd": "c_warp(\"{{prefab}}\")",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 pigman"
+      }
+     ],
+     "desc": "传送到该 prefab 的第一个实例；存在多个时会在控制台列出实体编号，重复执行依次传送。"
+    },
+    {
+     "id": "sp-world-delete-entity-under-mouse",
+     "cat": "world",
+     "title": "删除鼠标下的实体",
+     "en": "Delete Entity Under Mouse",
+     "cmd": "TheInput:GetWorldEntityUnderMouse():Remove()",
+     "desc": "回车后删除鼠标指向的物体。"
+    },
+    {
+     "id": "sp-world-remove-all-of-one-prefab",
+     "cat": "world",
+     "title": "移除所有指定实体",
+     "en": "Remove all of one prefab",
+     "cmd": "c_removeall(\"{{prefab}}\")",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      }
+     ],
+     "desc": "删除世界中所有该 prefab。"
+    },
+    {
+     "id": "sp-world-count-prefabs",
+     "cat": "world",
+     "title": "统计指定实体数量",
+     "en": "Count prefabs",
+     "cmd": "c_countprefabs(\"{{prefab}}\")",
+     "p": [
+      {
+       "k": "prefab",
+       "ph": "prefab，如 log"
+      }
+     ],
+     "desc": "统计世界中该 prefab 的数量。"
+    },
+    {
+     "id": "sp-world-count-all-prefabs",
+     "cat": "world",
+     "title": "统计全部实体数量",
+     "en": "Count all prefabs",
+     "cmd": "c_countallprefabs()",
+     "desc": "统计所有 prefab 的数量。wiki 原文写成 c_countallprefabs(\"prefab\")，但该命令实际不接受参数，这里给出可直接使用的写法。"
+    },
+    {
+     "id": "sp-world-reveal-map-reveal",
+     "cat": "world",
+     "title": "揭示地图",
+     "en": "Reveal Map",
+     "cmd": "c_revealmap()",
+     "desc": "揭示整张地图。退出游戏或切换地图后恢复，但已探索的新区域会保留。"
+    },
+    {
+     "id": "sp-world-reveal-map-showarea",
+     "cat": "world",
+     "title": "揭示地图（备用写法）",
+     "en": "Reveal Map",
+     "cmd": "GetWorld().minimap.MiniMap:ShowArea(0,0,0,10000)",
+     "desc": "揭示整张地图。退出游戏或切换地图后恢复，但已探索的新区域会保留。"
+    },
+    {
+     "id": "sp-world-skip-day",
+     "cat": "world",
+     "title": "跳过一天",
+     "en": "Skip day",
+     "cmd": "GetClock():MakeNextDay()",
+     "desc": "直接进入下一天。"
+    },
+    {
+     "id": "sp-world-reset-the-clock-back-to-day-1",
+     "cat": "world",
+     "title": "时钟重置到第 1 天",
+     "en": "Reset the clock back to day 1",
+     "cmd": "GetClock():Reset()",
+     "desc": "重置时钟到第 1 天（跳过当前天）。"
+    },
+    {
+     "id": "sp-world-skip-more-days",
+     "cat": "world",
+     "title": "跳过 x 天",
+     "en": "Skip more days",
+     "cmd": "c_skipdays({{x}})",
+     "p": [
+      {
+       "k": "x",
+       "ph": "天数，如 3"
+      }
+     ],
+     "desc": "跳过 x 天。",
+     "note": "数值过大可能卡死游戏"
+    },
+    {
+     "id": "sp-world-skip-time-units-and-update",
+     "cat": "world",
+     "title": "跳过时间单位并更新世界",
+     "en": "Skip time units and update",
+     "cmd": "LongUpdate({{X}})",
+     "p": [
+      {
+       "k": "X",
+       "ph": "时间单位，1 天 = 480"
+      }
+     ],
+     "desc": "跳过 X 个时间单位并对世界物体执行 LongUpdate。每段 30 单位；整天用 LongUpdate(480) 或 LongUpdate(X*16*30)。"
+    },
+    {
+     "id": "sp-world-set-segments",
+     "cat": "world",
+     "title": "设置昼夜段",
+     "en": "Set segments",
+     "cmd": "GetClock():SetSegs({{day}},{{dusk}},{{night}})",
+     "p": [
+      {
+       "k": "day",
+       "ph": "白天段数，如 14"
+      },
+      {
+       "k": "dusk",
+       "ph": "黄昏段数，如 1"
+      },
+      {
+       "k": "night",
+       "ph": "夜晚段数，如 1"
+      }
+     ],
+     "desc": "设置各时段段数，总和超过 16 报错。例：GetClock():SetSegs(14,1,1)。"
+    },
+    {
+     "id": "sp-world-skip-phase",
+     "cat": "world",
+     "title": "跳过当前时段",
+     "en": "Skip phase",
+     "cmd": "GetClock():NextPhase()",
+     "desc": "跳到下一个昼夜时段。"
+    },
+    {
+     "id": "sp-world-start-summer",
+     "cat": "world",
+     "title": "开始夏季",
+     "en": "Start Summer",
+     "cmd": "GetSeasonManager():StartSummer()",
+     "desc": "切换到夏季。"
+    },
+    {
+     "id": "sp-world-start-winter",
+     "cat": "world",
+     "title": "开始冬季",
+     "en": "Start Winter",
+     "cmd": "GetSeasonManager():StartWinter()",
+     "desc": "切换到冬季。"
+    },
+    {
+     "id": "sp-world-start-autumn",
+     "cat": "world",
+     "title": "开始秋季",
+     "en": "Start Autumn",
+     "cmd": "GetSeasonManager():StartAutumn()",
+     "desc": "切换到秋季。",
+     "note": "DLC：巨人统治"
+    },
+    {
+     "id": "sp-world-start-spring",
+     "cat": "world",
+     "title": "开始春季",
+     "en": "Start Spring",
+     "cmd": "GetSeasonManager():StartSpring()",
+     "desc": "切换到春季。",
+     "note": "DLC：巨人统治"
+    },
+    {
+     "id": "sp-world-start-mild-season",
+     "cat": "world",
+     "title": "开始温和季",
+     "en": "Start Mild Season",
+     "cmd": "GetSeasonManager():StartMild()",
+     "desc": "切换到温和季。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-world-start-hurricane-season",
+     "cat": "world",
+     "title": "开始飓风季",
+     "en": "Start Hurricane Season",
+     "cmd": "GetSeasonManager():StartWet()",
+     "desc": "切换到飓风季。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-world-start-monsoon-season",
+     "cat": "world",
+     "title": "开始季风季",
+     "en": "Start Monsoon Season",
+     "cmd": "GetSeasonManager():StartGreen()",
+     "desc": "切换到季风季。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-world-start-dry-season",
+     "cat": "world",
+     "title": "开始旱季",
+     "en": "Start Dry Season",
+     "cmd": "GetSeasonManager():StartDry()",
+     "desc": "切换到旱季。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-world-start-temperate-season",
+     "cat": "world",
+     "title": "开始温和季（哈姆雷特）",
+     "en": "Start Temperate Season",
+     "cmd": "GetSeasonManager():StartTemperate()",
+     "desc": "切换到温和季。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-start-humid-season",
+     "cat": "world",
+     "title": "开始潮湿季",
+     "en": "Start Humid Season",
+     "cmd": "GetSeasonManager():StartHumid()",
+     "desc": "切换到潮湿季。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-start-lush-season",
+     "cat": "world",
+     "title": "开始繁茂季",
+     "en": "Start Lush Season",
+     "cmd": "GetSeasonManager():StartLush()",
+     "desc": "切换到繁茂季。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-start-aporkalypse-season",
+     "cat": "world",
+     "title": "开始末日",
+     "en": "Start Aporkalypse",
+     "cmd": "GetSeasonManager():StartAporkalypse()",
+     "desc": "开启哈姆雷特的猪人末日（Aporkalypse）。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-start-aporkalypse-begin",
+     "cat": "world",
+     "title": "开始末日（备用写法）",
+     "en": "Start Aporkalypse",
+     "cmd": "GetAporkalypse():BeginAporkalypse()",
+     "desc": "开启哈姆雷特的猪人末日（Aporkalypse）。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-stop-aporkalypse",
+     "cat": "world",
+     "title": "结束末日",
+     "en": "Stop Aporkalypse",
+     "cmd": "GetAporkalypse():EndAporkalypse()",
+     "desc": "结束猪人末日。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-start-pig-fiesta",
+     "cat": "world",
+     "title": "开始猪人嘉年华",
+     "en": "Start Pig Fiesta",
+     "cmd": "GetAporkalypse():BeginFiesta()",
+     "desc": "开启猪人庆典（Pig Fiesta）。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-stop-pig-fiesta",
+     "cat": "world",
+     "title": "结束猪人嘉年华",
+     "en": "Stop Pig Fiesta",
+     "cmd": "GetAporkalypse():EndFiesta()",
+     "desc": "结束猪人庆典。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-world-start-rain",
+     "cat": "world",
+     "title": "开始下雨",
+     "en": "Start Rain",
+     "cmd": "GetSeasonManager():StartPrecip()",
+     "desc": "开始降雨。"
+    },
+    {
+     "id": "sp-world-stop-rain",
+     "cat": "world",
+     "title": "停止下雨",
+     "en": "Stop Rain",
+     "cmd": "GetSeasonManager():StopPrecip()",
+     "desc": "停止降雨。"
+    },
+    {
+     "id": "sp-world-do-lightning-strike",
+     "cat": "world",
+     "title": "雷击玩家",
+     "en": "Do Lightning Strike",
+     "cmd": "GetSeasonManager():DoLightningStrike(Vector3(GetPlayer().Transform:GetWorldPosition()))",
+     "desc": "在玩家位置劈雷；附近有避雷针时会打在避雷针上。"
+    },
+    {
+     "id": "sp-world-do-volcano-eruption",
+     "cat": "world",
+     "title": "火山爆发",
+     "en": "Do Volcano Eruption",
+     "cmd": "GetVolcanoManager():StartEruption({{smokeduration}},{{ashduration}},{{firerainduration}},{{firerockspersecond}})",
+     "p": [
+      {
+       "k": "smokeduration",
+       "ph": "烟雾持续秒数"
+      },
+      {
+       "k": "ashduration",
+       "ph": "火山灰持续秒数"
+      },
+      {
+       "k": "firerainduration",
+       "ph": "火雨持续秒数"
+      },
+      {
+       "k": "firerockspersecond",
+       "ph": "每秒火石数"
+      }
+     ],
+     "desc": "触发火山喷发。火雨持续时间单位为秒。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-world-measure-distance",
+     "cat": "world",
+     "title": "测量距离",
+     "en": "Measure Distance",
+     "cmd": "print(math.sqrt(GetPlayer():GetDistanceSqToInst(TheInput:GetWorldEntityUnderMouse())))",
+     "desc": "把玩家到鼠标所指物体的距离打印到控制台日志（默认 Ctrl + L 显示）。"
+    },
+    {
+     "id": "sp-profile-change-character",
+     "cat": "profile",
+     "title": "切换角色",
+     "en": "Change Character",
+     "cmd": "c_swapcharacter({{character}})",
+     "p": [
+      {
+       "k": "character",
+       "ph": "角色 prefab，如 waxwell"
+      }
+     ],
+     "desc": "把当前角色换成指定角色（填 prefab 名，如麦斯威尔是 waxwell）。需要保存并退出游戏后才能生效。"
+    },
+    {
+     "id": "sp-profile-unlock-willow",
+     "cat": "profile",
+     "title": "解锁角色：薇洛 Willow",
+     "en": "Unlock Willow",
+     "cmd": "Profile:UnlockCharacter(\"willow\"); Profile:Save()",
+     "desc": "解锁 薇洛 Willow。首次执行后无需重复输入，除非档案设置丢失。"
+    },
+    {
+     "id": "sp-profile-unlock-wolfgang",
+     "cat": "profile",
+     "title": "解锁角色：沃尔夫冈 Wolfgang",
+     "en": "Unlock Wolfgang",
+     "cmd": "Profile:UnlockCharacter(\"wolfgang\"); Profile:Save()",
+     "desc": "解锁 沃尔夫冈 Wolfgang。"
+    },
+    {
+     "id": "sp-profile-unlock-wendy",
+     "cat": "profile",
+     "title": "解锁角色：温蒂 Wendy",
+     "en": "Unlock Wendy",
+     "cmd": "Profile:UnlockCharacter(\"wendy\"); Profile:Save()",
+     "desc": "解锁 温蒂 Wendy。"
+    },
+    {
+     "id": "sp-profile-unlock-wx78",
+     "cat": "profile",
+     "title": "解锁角色：WX-78",
+     "en": "Unlock WX-78",
+     "cmd": "Profile:UnlockCharacter(\"wx78\"); Profile:Save()",
+     "desc": "解锁 WX-78。"
+    },
+    {
+     "id": "sp-profile-unlock-wickerbottom",
+     "cat": "profile",
+     "title": "解锁角色：薇克巴顿 Wickerbottom",
+     "en": "Unlock Wickerbottom",
+     "cmd": "Profile:UnlockCharacter(\"wickerbottom\"); Profile:Save()",
+     "desc": "解锁 薇克巴顿 Wickerbottom。"
+    },
+    {
+     "id": "sp-profile-unlock-woodie",
+     "cat": "profile",
+     "title": "解锁角色：伍迪 Woodie",
+     "en": "Unlock Woodie",
+     "cmd": "Profile:UnlockCharacter(\"woodie\"); Profile:Save()",
+     "desc": "解锁 伍迪 Woodie。"
+    },
+    {
+     "id": "sp-profile-unlock-wes",
+     "cat": "profile",
+     "title": "解锁角色：韦斯 Wes",
+     "en": "Unlock Wes",
+     "cmd": "Profile:UnlockCharacter(\"wes\"); Profile:Save()",
+     "desc": "解锁 韦斯 Wes。"
+    },
+    {
+     "id": "sp-profile-unlock-waxwell",
+     "cat": "profile",
+     "title": "解锁角色：麦斯威尔 Maxwell",
+     "en": "Unlock Maxwell (character)",
+     "cmd": "Profile:UnlockCharacter(\"waxwell\"); Profile:Save()",
+     "desc": "解锁 麦斯威尔 Maxwell（prefab 名为 waxwell）。"
+    },
+    {
+     "id": "sp-profile-unlock-wagstaff",
+     "cat": "profile",
+     "title": "解锁角色：瓦格斯塔夫 Wagstaff",
+     "en": "Unlock Wagstaff",
+     "cmd": "Profile:UnlockCharacter(\"wagstaff\"); Profile:Save()",
+     "desc": "解锁 瓦格斯塔夫 Wagstaff。通常自动解锁，除非被手动锁定。"
+    },
+    {
+     "id": "sp-profile-unlock-wathgrithr",
+     "cat": "profile",
+     "title": "解锁角色：薇格弗德 Wigfrid",
+     "en": "Unlock Wigfrid",
+     "cmd": "Profile:UnlockCharacter(\"wathgrithr\"); Profile:Save()",
+     "desc": "解锁 薇格弗德 Wigfrid（prefab 名为 wathgrithr）。",
+     "note": "DLC：巨人统治"
+    },
+    {
+     "id": "sp-profile-unlock-webber",
+     "cat": "profile",
+     "title": "解锁角色：韦伯 Webber",
+     "en": "Unlock Webber",
+     "cmd": "Profile:UnlockCharacter(\"webber\"); Profile:Save()",
+     "desc": "解锁 韦伯 Webber。",
+     "note": "DLC：巨人统治"
+    },
+    {
+     "id": "sp-profile-unlock-walani",
+     "cat": "profile",
+     "title": "解锁角色：瓦拉尼 Walani",
+     "en": "Unlock Walani",
+     "cmd": "Profile:UnlockCharacter(\"walani\"); Profile:Save()",
+     "desc": "解锁 瓦拉尼 Walani。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-profile-unlock-warly",
+     "cat": "profile",
+     "title": "解锁角色：沃利 Warly",
+     "en": "Unlock Warly",
+     "cmd": "Profile:UnlockCharacter(\"warly\"); Profile:Save()",
+     "desc": "解锁 沃利 Warly。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-profile-unlock-wilbur",
+     "cat": "profile",
+     "title": "解锁角色：威尔伯 Wilbur",
+     "en": "Unlock Wilbur",
+     "cmd": "Profile:UnlockCharacter(\"wilbur\"); Profile:Save()",
+     "desc": "解锁 威尔伯 Wilbur。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-profile-unlock-woodlegs",
+     "cat": "profile",
+     "title": "解锁角色：伍德莱格斯 Woodlegs",
+     "en": "Unlock Woodlegs",
+     "cmd": "Profile:UnlockCharacter(\"woodlegs\"); Profile:Save()",
+     "desc": "解锁 伍德莱格斯 Woodlegs。",
+     "note": "DLC：海难"
+    },
+    {
+     "id": "sp-profile-unlock-warbucks",
+     "cat": "profile",
+     "title": "解锁角色：瓦伯克 Warbucks",
+     "en": "Unlock Warbucks",
+     "cmd": "Profile:UnlockCharacter(\"warbucks\"); Profile:Save()",
+     "desc": "解锁 瓦伯克 Warbucks。每次想用他开新世界都需把他从退役角色列表移除。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-profile-unlock-wilba",
+     "cat": "profile",
+     "title": "解锁角色：薇尔芭 Wilba",
+     "en": "Unlock Wilba",
+     "cmd": "Profile:UnlockCharacter(\"wilba\"); Profile:Save()",
+     "desc": "解锁 薇尔芭 Wilba。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-profile-unlock-wormwood",
+     "cat": "profile",
+     "title": "解锁角色：沃姆伍德 Wormwood",
+     "en": "Unlock Wormwood",
+     "cmd": "Profile:UnlockCharacter(\"wormwood\"); Profile:Save()",
+     "desc": "解锁 沃姆伍德 Wormwood。装了哈姆雷特 DLC 会自动解锁，除非被手动锁定。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-profile-unlock-wheeler",
+     "cat": "profile",
+     "title": "解锁角色：惠勒 Wheeler",
+     "en": "Unlock Wheeler",
+     "cmd": "Profile:UnlockCharacter(\"wheeler\"); Profile:Save()",
+     "desc": "解锁 惠勒 Wheeler。",
+     "note": "DLC：哈姆雷特"
+    },
+    {
+     "id": "sp-profile-unlock-everything-currently-all-characters",
+     "cat": "profile",
+     "title": "解锁全部（当前为所有角色）",
+     "en": "Unlock Everything (Currently all characters)",
+     "cmd": "Profile:UnlockEverything()",
+     "desc": "一次性解锁所有可解锁角色。"
+    },
+    {
+     "id": "sp-misc-clear-the-morgue",
+     "cat": "misc",
+     "title": "清空停尸房",
+     "en": "Clear the morgue",
+     "cmd": "ErasePersistentString(\"morgue\")",
+     "desc": "清空死亡记录（停尸房）。需要关闭并重开游戏才生效。"
+    },
+    {
+     "id": "sp-misc-re-lock-any-unlockable-character",
+     "cat": "misc",
+     "title": "重新锁定角色",
+     "en": "Re-lock any unlockable character",
+     "cmd": "Profile.persistdata.unlocked_characters[\"{{character}}\"] = false; Profile:Save()",
+     "p": [
+      {
+       "k": "character",
+       "ph": "角色 prefab，如 waxwell"
+      }
+     ],
+     "desc": "把指定角色重新锁定（填 prefab 名，如 waxwell）。不能锁定威尔逊，但可以锁定瓦格斯塔夫和沃姆伍德。把 false 改为 true 可解锁。"
+    },
+    {
+     "id": "sp-misc-re-lock-all-unlockable-characters",
+     "cat": "misc",
+     "title": "重新锁定所有角色",
+     "en": "Re-lock all unlockable characters",
+     "cmd": "ErasePersistentString(\"profile\")",
+     "desc": "重新锁定所有可解锁角色（薇洛、韦斯、韦伯、瓦拉尼等）。需要关闭并重开游戏才生效。"
+    },
+    {
+     "id": "sp-misc-empty-retired-character-list",
+     "cat": "misc",
+     "title": "清空退役角色列表",
+     "en": "Empty retired character list",
+     "cmd": "RETIRED_CHARACTERLIST = {}",
+     "desc": "清空退役角色列表。未改过列表时只会让瓦伯克 Warbucks 可选；关闭游戏后修改会失效，需重新执行。"
+    },
+    {
+     "id": "sp-misc-edit-the-retired-character-list",
+     "cat": "misc",
+     "title": "编辑退役角色列表（隐藏角色）",
+     "en": "Edit the retired character list",
+     "cmd": "RETIRED_CHARACTERLIST = {\"{{char}}\"}",
+     "p": [
+      {
+       "k": "char",
+       "ph": "角色 prefab，如 willow"
+      }
+     ],
+     "desc": "把薇洛从选人界面隐藏，同时因未列入而放出瓦伯克。不能隐藏威尔逊，但可隐藏瓦格斯塔夫和沃姆伍德。关闭游戏后失效。"
+    },
+    {
+     "id": "sp-misc-edit-the-retired-character-list-2",
+     "cat": "misc",
+     "title": "编辑退役角色列表（多个角色）",
+     "en": "Edit the retired character list",
+     "cmd": "RETIRED_CHARACTERLIST = {\"{{c1}}\", \"{{c2}}\"}",
+     "p": [
+      {
+       "k": "c1",
+       "ph": "角色 1，如 willow"
+      },
+      {
+       "k": "c2",
+       "ph": "角色 2，如 warbucks"
+      }
+     ],
+     "desc": "隐藏薇洛但保留瓦伯克隐藏状态。可对任意组合使用。关闭游戏后失效。"
+    }
+   ]
+  }
+ }
+}

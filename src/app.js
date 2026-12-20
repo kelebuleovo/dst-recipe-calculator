@@ -395,6 +395,8 @@ const DATA = window.__DST_DATA__;
       renderIngList(); els.ingWrap.scrollTop = 0;
     } else if(activeTab === 'query'){
       renderQueryGrid(); qEls.main.scrollTop = 0;
+    } else if(activeTab === 'cmd'){
+      renderCmdSeg(); renderCmdList(); cmdEls.wrap.scrollTop = 0;
     }
   });
   els.clearSearch.addEventListener('click', () => clearSearch());
@@ -405,6 +407,7 @@ const DATA = window.__DST_DATA__;
     else if(activeTab === 'cook'){ renderCookList(); els.cookWrap.scrollTop = 0; }
     else if(activeTab === 'ing'){ renderIngList(); els.ingWrap.scrollTop = 0; }
     else if(activeTab === 'query'){ renderQueryGrid(); qEls.main.scrollTop = 0; }
+    else if(activeTab === 'cmd'){ renderCmdSeg(); renderCmdList(); cmdEls.wrap.scrollTop = 0; }
     els.search.focus();
   }
   els.search.addEventListener('keydown', e => {
@@ -702,14 +705,15 @@ const DATA = window.__DST_DATA__;
 
   /* ---------- main tabs ---------- */
   let activeTab = 'craft';
-  const searchState = {craft:'', cook:'', ing:'', query:''};
+  const searchState = {craft:'', cook:'', ing:'', query:'', cmd:''};
   const TAB_INFO = {
     craft: {ph:'搜索物品 / 英文名 / 原料…'},
     cook:  {ph:'搜索料理 / 英文名 / 要求…'},
     ing:   {ph:'搜索食材 / 英文名 / 属性…'},
-    query: {ph:'搜索食材名，加入我的食材…'}
+    query: {ph:'搜索食材名，加入我的食材…'},
+    cmd:   {ph:'搜索命令 / 功能 / 说明…'}
   };
-  const VIEWS = {craft: $('view-craft'), cook: $('view-cook'), ing: $('view-ing'), query: $('view-query')};
+  const VIEWS = {craft: $('view-craft'), cook: $('view-cook'), ing: $('view-ing'), query: $('view-query'), cmd: $('view-cmd')};
   function switchTab(tab){
     if(!TAB_INFO[tab]) tab = 'craft';
     activeTab = tab;
@@ -725,6 +729,7 @@ const DATA = window.__DST_DATA__;
     if(tab === 'cook') renderCookList();
     else if(tab === 'ing') renderIngList();
     else if(tab === 'query') renderQueryAll();
+    else if(tab === 'cmd') renderCmdAll();
     hideToast();
   }
   document.querySelector('.main-tabs').addEventListener('click', e => {
@@ -1354,14 +1359,326 @@ const DATA = window.__DST_DATA__;
   initResizer(document.querySelector('#results .resize-bar'));
   initResizer(document.querySelector('#qResults .resize-bar'));
 
+  /* ---------- commands (v2.1) ---------- */
+  const CMDS = DATA.commands || {editions:{}};
+  const CMD_ED_KEY = 'dst_cmd_edition_v1';
+  const CMD_CAT_KEY = 'dst_cmd_cat_v1';
+  const CMD_FAV_KEY = 'dst_cmd_favs_v1';
+  const cmdEls = {
+    wrap: $('cmdWrap'), edition: $('cmdEdition'), meta: $('cmdMeta'),
+    seg: $('cmdSeg'), list: $('cmdList'), foot: $('cmdFoot')
+  };
+  const cmdState = {ed:'dst', cat:{dst:'simple', sp:'simple'}, favs:new Set()};
+  const cmdVals = new Map(); // item id -> { paramKey: typedValue } (kept for the session)
+  const cmdItemById = new Map();
+  Object.keys(CMDS.editions || {}).forEach(ed => {
+    (CMDS.editions[ed].items || []).forEach(it => cmdItemById.set(it.id, it));
+  });
+
+  function initCmdState(){
+    try{
+      const ed = localStorage.getItem(CMD_ED_KEY);
+      if(ed && CMDS.editions[ed]) cmdState.ed = ed;
+    }catch(e){}
+    if(!CMDS.editions[cmdState.ed]){
+      const ks = Object.keys(CMDS.editions || {});
+      cmdState.ed = ks.includes('dst') ? 'dst' : (ks[0] || 'dst');
+    }
+    try{
+      const raw = localStorage.getItem(CMD_CAT_KEY);
+      if(raw){
+        const o = JSON.parse(raw);
+        Object.keys(CMDS.editions || {}).forEach(ed => {
+          if(o && typeof o[ed] === 'string') cmdState.cat[ed] = o[ed];
+        });
+      }
+    }catch(e){}
+    Object.keys(CMDS.editions || {}).forEach(ed => {
+      const cats = CMDS.editions[ed].cats || [];
+      if(cmdState.cat[ed] !== 'fav' && !cats.some(c => c.k === cmdState.cat[ed])) cmdState.cat[ed] = (cats[0] && cats[0].k) || 'simple';
+    });
+    try{
+      const raw = localStorage.getItem(CMD_FAV_KEY);
+      if(raw){
+        const arr = JSON.parse(raw);
+        if(Array.isArray(arr)) arr.forEach(id => { if(cmdItemById.has(id)) cmdState.favs.add(id); });
+      }
+    }catch(e){}
+  }
+  function saveCmdState(){
+    try{ localStorage.setItem(CMD_ED_KEY, cmdState.ed); }catch(e){}
+    try{ localStorage.setItem(CMD_CAT_KEY, JSON.stringify(cmdState.cat)); }catch(e){}
+    try{ localStorage.setItem(CMD_FAV_KEY, JSON.stringify(Array.from(cmdState.favs))); }catch(e){}
+  }
+
+  function cmdInputUnits(text){
+    let u = 0;
+    for(const ch of String(text || '')){
+      const c = ch.codePointAt(0);
+      const wide = (c >= 0x2E80 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFF00 && c <= 0xFFEF);
+      u += wide ? 2.05 : 1;
+    }
+    return u;
+  }
+  function cmdInputWidth(p, val){
+    const base = val ? cmdInputUnits(val) : cmdInputUnits(p && p.ph ? p.ph : p ? p.k : '');
+    return Math.max(5.5, Math.min(20, Math.ceil(base) + 1.6));
+  }
+  function cmdTemplateHtml(it){
+    const pm = new Map((it.p || []).map(p => [p.k, p]));
+    const vals = cmdVals.get(it.id) || {};
+    const parts = String(it.cmd || '').split(/\{\{(\w+)\}\}/);
+    let html = '';
+    for(let i = 0; i < parts.length; i++){
+      if(i % 2 === 0){
+        if(parts[i]) html += `<span>${esc(parts[i])}</span>`;
+      } else {
+        const k = parts[i];
+        const p = pm.get(k) || {k, ph:k};
+        const val = vals[k] || '';
+        const w = cmdInputWidth(p, val);
+        html += `<input class="cmd-input" data-param="${esc(k)}" value="${esc(val)}" placeholder="${esc(p.ph || k)}" aria-label="${esc(p.ph || k)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:${w.toFixed(1)}ch">`;
+      }
+    }
+    return html;
+  }
+  function cmdCardHtml(it){
+    const on = cmdState.favs.has(it.id);
+    return `<article class="cmd-card" data-cmd-id="${esc(it.id)}">` +
+      `<div class="cmd-head"><div class="cmd-title-wrap"><h3 class="cmd-title">${esc(it.title)}</h3><div class="cmd-en">${esc(it.en || '')}</div></div>` +
+      `<button class="cmd-star${on ? ' on' : ''}" type="button" data-cmd-fav="${esc(it.id)}" aria-label="${on ? '取消收藏' : '收藏'} ${esc(it.title)}" aria-pressed="${on}">` +
+      `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg></button></div>` +
+      (it.desc ? `<p class="cmd-desc">${esc(it.desc)}</p>` : '') +
+      `<div class="cmd-code-row"><div class="cmd-code">${cmdTemplateHtml(it)}</div>` +
+      `<button class="cmd-copy" type="button" data-cmd-copy="${esc(it.id)}" aria-label="复制 ${esc(it.title)}">` +
+      `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v9A2.5 2.5 0 0 0 6.5 18H8"/></svg><span>复制</span></button></div>` +
+      (it.note ? `<div class="cmd-note">${esc(it.note)}</div>` : '') +
+      `</article>`;
+  }
+  function renderCmdEdition(){
+    const eds = Object.keys(CMDS.editions || {});
+    cmdEls.edition.innerHTML = eds.map(ed => {
+      const e = CMDS.editions[ed];
+      const on = ed === cmdState.ed;
+      return `<button class="ed-btn${on ? ' active' : ''}" type="button" data-ed="${esc(ed)}" role="tab" aria-selected="${on}">${esc(e.label || ed)}<small>${(e.items || []).length}</small></button>`;
+    }).join('');
+  }
+  function renderCmdSeg(){
+    const e = CMDS.editions[cmdState.ed];
+    if(!e){ cmdEls.seg.innerHTML = ''; return; }
+    const items = e.items || [];
+    const searching = !!searchState.cmd.trim();
+    const cur = searching ? '' : cmdState.cat[cmdState.ed];
+    const favCount = items.filter(it => cmdState.favs.has(it.id)).length;
+    let html = `<button class="seg${cur === 'fav' ? ' active' : ''}" type="button" data-cc="fav" aria-pressed="${cur === 'fav'}"><span class="star-glyph">★</span>收藏<small>${favCount}</small></button>`;
+    (e.cats || []).forEach(c => {
+      const n = items.filter(it => it.cat === c.k).length;
+      html += `<button class="seg${cur === c.k ? ' active' : ''}" type="button" data-cc="${esc(c.k)}" aria-pressed="${cur === c.k}">${esc(c.label)}<small>${n}</small></button>`;
+    });
+    cmdEls.seg.innerHTML = html;
+  }
+  function visibleCmdItems(){
+    const e = CMDS.editions[cmdState.ed];
+    if(!e) return [];
+    const items = e.items || [];
+    const q = searchState.cmd.trim();
+    if(q){
+      const tokens = norm(q).split(' ').filter(Boolean);
+      const catMap = new Map((e.cats || []).map(c => [c.k, c.label]));
+      return items.filter(it => {
+        const hay = norm([it.title, it.en || '', it.desc || '', it.note || '', it.cmd || '',
+          (it.p || []).map(p => p.ph).join(' '), catMap.get(it.cat) || ''].join(' '));
+        for(const t of tokens) if(hay.indexOf(t) === -1) return false;
+        return true;
+      });
+    }
+    const cat = cmdState.cat[cmdState.ed];
+    if(cat === 'fav') return items.filter(it => cmdState.favs.has(it.id));
+    return items.filter(it => it.cat === cat);
+  }
+  function renderCmdList(){
+    const e = CMDS.editions[cmdState.ed];
+    if(!e){ cmdEls.list.innerHTML = ''; return; }
+    const list = visibleCmdItems();
+    const q = searchState.cmd.trim();
+    const cat = cmdState.cat[cmdState.ed];
+    const catObj = (e.cats || []).find(c => c.k === cat);
+    const catLabel = cat === 'fav' ? '收藏' : (catObj ? catObj.label : '');
+    let meta;
+    if(q){
+      meta = `<span class="cmd-meta-l">搜索 “<b>${esc(q)}</b>” · <b>${list.length}</b> 条</span><span class="hint">${esc(e.label)} · 全部分类</span>`;
+    } else if(cat === 'fav'){
+      meta = `<span class="cmd-meta-l"><b>收藏</b> · ${list.length} 条</span><span class="hint">点命令右上角 ★ 收藏</span>`;
+    } else {
+      meta = `<span class="cmd-meta-l"><b>${esc(e.label)} · ${esc(catLabel)}</b> · ${list.length} 条</span><span class="hint">填参数后点「复制」</span>`;
+    }
+    cmdEls.meta.innerHTML = meta;
+    if(!list.length){
+      if(q){
+        cmdEls.list.innerHTML = `<div class="cmd-empty"><div class="big">🔍</div>没有找到 “${esc(q)}” 相关的命令。<br>试试功能名（如 传送）、命令（如 c_spawn）或说明关键词。<br><button class="link-btn" type="button" data-action="clear-cmd-search">清除搜索</button></div>`;
+      } else if(cat === 'fav'){
+        cmdEls.list.innerHTML = `<div class="cmd-empty"><div class="big">☆</div>还没有收藏命令。<br>点任意命令右上角的星星，常用命令会出现在这里。</div>`;
+      } else {
+        cmdEls.list.innerHTML = `<div class="cmd-empty"><div class="big">&gt;_</div>这个分类暂时没有命令。</div>`;
+      }
+      return;
+    }
+    cmdEls.list.innerHTML = list.map(cmdCardHtml).join('');
+  }
+  function renderCmdAll(){
+    renderCmdEdition();
+    renderCmdSeg();
+    renderCmdList();
+  }
+  function clearCmdSearch(refocus){
+    searchState.cmd = '';
+    if(activeTab === 'cmd'){ els.search.value = ''; els.clearSearch.hidden = true; }
+    renderCmdSeg();
+    renderCmdList();
+    if(refocus) els.search.focus();
+  }
+
+  function cmdFallbackCopy(text){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;padding:0;border:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    }catch(e){ return false; }
+  }
+  function cmdCopyText(text, done){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(cmdFallbackCopy(text)));
+    } else {
+      done(cmdFallbackCopy(text));
+    }
+  }
+  function cmdCopyFeedback(it, text, btn, ok){
+    if(!ok){
+      toast('复制失败，请长按命令文本手动复制');
+      return;
+    }
+    if(btn){
+      const label = btn.querySelector('span');
+      btn.classList.add('copied');
+      if(label) label.textContent = '已复制';
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.classList.remove('copied');
+        if(label) label.textContent = '复制';
+      }, 1400);
+    }
+    toast('已复制：' + (text.length > 34 ? text.slice(0, 34) + '…' : text));
+  }
+
+  cmdEls.edition.addEventListener('click', e => {
+    const b = e.target.closest('.ed-btn[data-ed]'); if(!b) return;
+    const ed = b.dataset.ed;
+    if(!CMDS.editions[ed] || ed === cmdState.ed) return;
+    cmdState.ed = ed;
+    saveCmdState();
+    renderCmdAll();
+    cmdEls.wrap.scrollTop = 0;
+  });
+  cmdEls.seg.addEventListener('click', e => {
+    const b = e.target.closest('.seg[data-cc]'); if(!b) return;
+    cmdState.cat[cmdState.ed] = b.dataset.cc;
+    saveCmdState();
+    if(searchState.cmd.trim()) clearCmdSearch(false);
+    else { renderCmdSeg(); renderCmdList(); }
+    cmdEls.wrap.scrollTop = 0;
+  });
+  cmdEls.list.addEventListener('input', e => {
+    const inp = e.target.closest('.cmd-input'); if(!inp) return;
+    const card = inp.closest('.cmd-card'); if(!card) return;
+    const id = card.dataset.cmdId;
+    const it = cmdItemById.get(id); if(!it) return;
+    const k = inp.dataset.param;
+    let vals = cmdVals.get(id);
+    if(!vals){ vals = {}; cmdVals.set(id, vals); }
+    vals[k] = inp.value;
+    const p = (it.p || []).find(x => x.k === k) || {k, ph:k};
+    const w = cmdInputWidth(p, inp.value).toFixed(1) + 'ch';
+    card.querySelectorAll('.cmd-input').forEach(other => {
+      if(other.dataset.param !== k) return;
+      if(other !== inp) other.value = inp.value;
+      other.classList.remove('missing');
+      other.style.width = w;
+    });
+  });
+  cmdEls.list.addEventListener('click', e => {
+    const clr = e.target.closest('[data-action="clear-cmd-search"]');
+    if(clr){ clearCmdSearch(true); return; }
+    const favBtn = e.target.closest('[data-cmd-fav]');
+    if(favBtn){
+      const id = favBtn.dataset.cmdFav;
+      const it = cmdItemById.get(id);
+      let added;
+      if(cmdState.favs.has(id)){ cmdState.favs.delete(id); added = false; toast('已取消收藏'); }
+      else { cmdState.favs.add(id); added = true; toast('已收藏：' + (it ? it.title : '')); }
+      saveCmdState();
+      renderCmdSeg();
+      if(!searchState.cmd.trim() && cmdState.cat[cmdState.ed] === 'fav'){
+        renderCmdList();
+      } else {
+        favBtn.classList.toggle('on', added);
+        favBtn.setAttribute('aria-pressed', String(added));
+        favBtn.setAttribute('aria-label', (added ? '取消收藏' : '收藏') + ' ' + (it ? it.title : ''));
+      }
+      return;
+    }
+    const copyBtn = e.target.closest('[data-cmd-copy]');
+    if(!copyBtn) return;
+    const card = copyBtn.closest('.cmd-card');
+    const it = cmdItemById.get(copyBtn.dataset.cmdCopy);
+    if(!it || !card) return;
+    const vals = cmdVals.get(it.id) || {};
+    const params = it.p || [];
+    const missing = params.filter(p => !(String(vals[p.k] || '').trim()) && p.val == null);
+    if(missing.length){
+      card.querySelectorAll('.cmd-input.missing').forEach(x => x.classList.remove('missing'));
+      let firstInput = null;
+      missing.forEach(p => {
+        card.querySelectorAll('.cmd-input').forEach(inp => {
+          if(inp.dataset.param === p.k){
+            inp.classList.add('missing');
+            if(!firstInput) firstInput = inp;
+          }
+        });
+      });
+      if(firstInput) firstInput.focus();
+      toast('请先填写：' + (missing[0].ph || missing[0].k));
+      return;
+    }
+    const text = String(it.cmd || '').replace(/\{\{(\w+)\}\}/g, (m, k) => {
+      const p = params.find(x => x.k === k);
+      let v = String(vals[k] || '').trim();
+      if(!v && p && p.val != null) v = String(p.val);
+      return v || m;
+    });
+    cmdCopyText(text, ok => cmdCopyFeedback(it, text, copyBtn, ok));
+  });
+
   /* ---------- boot new module ---------- */
   initDensity();
+  const cmdDstN = (CMDS.editions.dst && CMDS.editions.dst.items.length) || 0;
+  const cmdSpN = (CMDS.editions.sp && CMDS.editions.sp.items.length) || 0;
   if(DATA.meta){
     const ver = '数据版本 v' + DATA.meta.version + ' · 更新于 ' + DATA.meta.updated;
-    $('infoVersion').textContent = ver + ' · 配方 ' + DATA.meta.counts.cookRecipes + ' 道 / 食材 ' + DATA.meta.counts.cookIngredients + ' 种 / 制作物品 ' + DATA.meta.counts.craftItems + ' 件';
+    $('infoVersion').textContent = ver + ' · 配方 ' + DATA.meta.counts.cookRecipes + ' 道 / 食材 ' + DATA.meta.counts.cookIngredients + ' 种 / 制作物品 ' + DATA.meta.counts.craftItems + ' 件 / 命令 联机 ' + cmdDstN + ' 条 · 单机 ' + cmdSpN + ' 条';
     $('cookFoot').textContent = '— ' + ver + ' —';
     $('ingFoot').textContent = '— ' + ver + ' —';
+    $('cmdFoot').textContent = '— ' + ver + ' · 联机版 ' + cmdDstN + ' 条 / 单机版 ' + cmdSpN + ' 条 —';
   }
+  initCmdState();
+  renderCmdAll();
   renderIngSeg();
   renderQueryStrip();
   renderQueryGrid();

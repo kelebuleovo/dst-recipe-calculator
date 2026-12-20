@@ -29,6 +29,7 @@ const craft = readJson(path.join(SRC, 'data', 'craft.json'));
 const cook = readJson(path.join(SRC, 'data', 'cook.json'));
 const meta = readJson(path.join(SRC, 'data', 'meta.json'));
 const ingDishes = readJson(path.join(SRC, 'data', 'ing-dishes.json'));
+const commands = readJson(path.join(SRC, 'data', 'commands.json'));
 
 function iconUri(rel) {
   const p = path.join(ICONS, rel);
@@ -56,7 +57,8 @@ const runtime = {
     rec: cook.rec.map(r => ({ ...r, ic: iconUri(`rec/${r.id}.webp`) })),
     core: cook.core,
     tagOrder: cook.tagOrder
-  }
+  },
+  commands
 };
 // craft icons: 文件名即键（物品行号 r / 材料下标 mi），直接遍历目录。
 for (const f of fs.readdirSync(path.join(ICONS, 'craft'))) {
@@ -170,7 +172,7 @@ function makeZip(files) {
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), singleHtml);
 
-const koderReadme = `荒野手记 · 饥荒联机版配方与烹饪图鉴（Koder 双文件版）
+const koderReadme = `荒野手记 · 饥荒联机版配方、烹饪与命令图鉴（Koder 双文件版）
 ====================================================
 
 只需要导入两个文件，不需要选择整个文件夹：
@@ -185,10 +187,11 @@ Koder 打开步骤
 3. 在 Koder 里点 index.html（${Math.round(twoFileHtml.length / 1024)}KB，不会卡）→ 点眼睛图标 Preview。
 4. 不要用编辑器打开 dst-data.js。
 
-顶部四个页面：制作 / 烹饪 / 食材属性 / 烹饪查询。
+顶部五个页面：制作 / 烹饪 / 食材属性 / 烹饪查询 / 命令。
 · 烹饪：可按锅具、排序、角色忌口筛选；点一行看详情与示例配方。
 · 食材属性：属性按钮可多选；点一行查看需要它的料理与可搭配料理。
 · 烹饪查询：点食材加入并计数；可保存多套食材方案；显示可行组合、组合数量与同优先级随机概率。
+· 命令：切换联机版 / 单机版命令（记住上次选择），按收藏与分类筛选；命令中的参数直接在输入框填写，点「复制」按填入内容复制完整命令；点 ☆ 收藏。
 · 右上角 Aa 切换大字 / 标准字；底部清单顶部小横条可按住上下拖动高度。
 · 在线版：https://kelebuleovo.github.io/dst-recipe-calculator/
 
@@ -237,7 +240,7 @@ fs.writeFileSync(path.join(OUT, 'dst-recipe-calculator-obsidian.zip'), makeZip([
 
 const releaseReadme = `# release · 手机可直接使用的产物
 
-版本 v${meta.version} · 更新于 ${meta.updated} · 制作 ${meta.counts.craftItems} 件 / 料理 ${meta.counts.cookRecipes} 道 / 食材 ${meta.counts.cookIngredients} 种
+版本 v${meta.version} · 更新于 ${meta.updated} · 制作 ${meta.counts.craftItems} 件 / 料理 ${meta.counts.cookRecipes} 道 / 食材 ${meta.counts.cookIngredients} 种 / 命令 联机 ${meta.counts.commandsDst} 条 · 单机 ${meta.counts.commandsSp} 条
 
 | 文件 | 说明 |
 | --- | --- |
@@ -246,7 +249,7 @@ const releaseReadme = `# release · 手机可直接使用的产物
 | \`dst-recipe-calculator-lite.zip\` | 本地双文件版：解压后双击 index.html |
 | \`dst-recipe-calculator-obsidian.zip\` | Obsidian 本地包：单文件 HTML + 嵌入笔记 + Windows 启动脚本 |
 
-顶部四个页面：制作 / 烹饪 / 食材属性 / 烹饪查询。在线版：https://kelebuleovo.github.io/dst-recipe-calculator/
+顶部五个页面：制作 / 烹饪 / 食材属性 / 烹饪查询 / 命令。在线版：https://kelebuleovo.github.io/dst-recipe-calculator/
 
 本目录由 \`npm run build\` 生成，请勿手改；源码与维护说明见仓库根目录 README.md 与 AGENTS.md。
 `;
@@ -257,4 +260,4 @@ console.log('构建完成 → release/');
 for (const f of ['index.html', 'dst-recipe-calculator-koder.zip', 'dst-recipe-calculator-lite.zip', 'dst-recipe-calculator-obsidian.zip']) {
   console.log('  ' + f.padEnd(38) + kb(fs.statSync(path.join(OUT, f)).size));
 }
-console.log(`  数据版本 v${meta.version} · ${meta.updated} · 制作 ${meta.counts.craftItems} 件 / 料理 ${meta.counts.cookRecipes} 道 / 食材 ${meta.counts.cookIngredients} 种`);
+console.log(`  数据版本 v${meta.version} · ${meta.updated} · 制作 ${meta.counts.craftItems} 件 / 料理 ${meta.counts.cookRecipes} 道 / 食材 ${meta.counts.cookIngredients} 种 / 命令 联机 ${meta.counts.commandsDst} 条 · 单机 ${meta.counts.commandsSp} 条`);

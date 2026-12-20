@@ -46,6 +46,27 @@
 - **不存在的形态**：`honey_cooked`、`egg` 等由 `AddIngredientValues` 机械生成但游戏里没有 prefab，`build_ing.py` 的 `exclude` 列表会过滤。
 - **不可直接食用**：`twigs`、`refined_dust` 在 scrapbook 中有数值但玩家不可食，最终数据 `ed=0`（需要手动保证）。
 
+## 命令数据（联机版 113 条 / 单机版 89 条）
+
+`src/data/commands.json` 来自 `E:\pi\饥荒联机版(原版无mod)\命令大全.xlsx`（联机版 108 行 + 单机版 81 行），并于 2026-12-20 对照 Don't Starve Wiki 两个页面逐条核实：
+
+- https://dontstarve.wiki.gg/wiki/Console/Don%27t_Starve_Together_Commands （联机版 6 类 / 102 个条目标题）
+- https://dontstarve.wiki.gg/wiki/Console/Commands （单机版 5 类 / 80 个条目标题）
+
+`verify_commands.py` 会重新下载这两个页面（或读取 `--offline-dir` 里保存的 `wiki_console_dst.html` / `wiki_console_sp.html`），核对 `commands.json` 中每个 `en` 标题与 wiki 覆盖关系，并打印各分类条目数：
+
+```bash
+python -I tools/data-pipeline/verify_commands.py
+# 无网络时
+python -I tools/data-pipeline/verify_commands.py --offline-dir <存放两个 html 的目录>
+```
+
+说明：
+- 页面里的命令是 `<ul><li><b>标题</b></li></ul>` + `<pre>命令</pre>` + 说明段落；单机版 Profile 部分标题没有 `<b>`，解析时用「单个 `<li>` 且文本较短」识别。
+- xlsx 中「A / B」写法在数据里拆成独立条目（便于每条一个复制按钮）；「生成虫洞」另加了一条 `;` 连接的一步完成命令。
+- 正文说明、参数提示、备注（仅本地 / 仅远程 / DLC / 角色等）在 `commands.json` 中人工维护；修改后必须 `npm run validate && npm run build && npm run test:ui`。
+- 已知勘误：单机版 `c_countallprefabs` 应无参（wiki 多写了 `("prefab")`）；联机版 `c_setbeaverness` 在当前官方脚本中不存在，已在备注标为可能失效。详见 `docs/DATA.md`。
+
 ## 制作数据（919 件 / 1077 行）从哪来
 
 `src/data/craft.json` 与 `src/assets/icons/{craft,mat,filter}/` 来自早期由官方脚本整理出的制作配方工作簿（`饥荒联机版制作配方表.xlsx`，含 919 件可制作物品的直接原料矩阵与完全展开的底层材料矩阵）及灰机 wiki「制作」分类顺序 / 图标。重新生成制作数据不在本流水线中；一般只需要在 `craft.json` 里局部修补或补图标文件即可（图标键 = 物品 `r`，见 `docs/DATA.md`）。

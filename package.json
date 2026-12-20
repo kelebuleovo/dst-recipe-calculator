@@ -1,8 +1,8 @@
 {
   "name": "dst-field-ledger",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "荒野手记 · 饥荒联机版配方与烹饪图鉴（离线单文件网页 / Koder 双文件版）",
+  "description": "荒野手记 · 饥荒联机版配方、烹饪与命令图鉴（离线单文件网页 / Koder 双文件版）",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

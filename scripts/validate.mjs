@@ -18,6 +18,7 @@ const craft = readJson(path.join(SRC, 'data', 'craft.json'));
 const cook = readJson(path.join(SRC, 'data', 'cook.json'));
 const meta = readJson(path.join(SRC, 'data', 'meta.json'));
 const ingDishes = readJson(path.join(SRC, 'data', 'ing-dishes.json'));
+const commands = readJson(path.join(SRC, 'data', 'commands.json'));
 const icons = p => path.join(SRC, 'assets', 'icons', p);
 
 /* --- 制作数据 --- */
@@ -90,6 +91,44 @@ for (const it of cook.ing) {
   }
 }
 assert(dshBad === 0 && dshCount > 1000, `食材→料理反查有效 (${dshCount} 条引用)`);
+
+/* --- 命令数据 --- */
+{
+  const eds = commands.editions || {};
+  assert(Object.keys(eds).length === 2 && eds.dst && eds.sp, '命令包含联机版 / 单机版两个版本');
+  const allIds = new Set();
+  for (const ed of ['dst', 'sp']) {
+    const e = eds[ed];
+    if (!e) continue;
+    const cats = e.cats || [];
+    const wantCats = ed === 'dst' ? 6 : 5;
+    assert(cats.length === wantCats, `${ed} 命令分类 ${wantCats} 个 (${cats.length})`);
+    const catKeys = new Set(cats.map(c => c.k));
+    assert(new Set(cats.map(c => c.k)).size === cats.length, `${ed} 命令分类 key 无重复`);
+    assert(Array.isArray(e.items) && e.items.length > 0, `${ed} 命令有内容 (${e.items ? e.items.length : 0})`);
+    const wantN = ed === 'dst' ? meta.counts.commandsDst : meta.counts.commandsSp;
+    assert(e.items.length === wantN, `${ed} 命令数量与 meta 一致 (${e.items.length})`);
+    for (const it of e.items) {
+      assert(typeof it.id === 'string' && it.id.length > 0 && !allIds.has(it.id), `命令 id 唯一: ${it.id}`);
+      allIds.add(it.id);
+      assert(catKeys.has(it.cat), `命令分类合法: ${it.id}`);
+      assert(it.title && it.en && it.desc, `命令有标题 / 英文名 / 说明: ${it.id}`);
+      assert(typeof it.cmd === 'string' && it.cmd.length > 0, `命令正文非空: ${it.id}`);
+      const markers = [...it.cmd.matchAll(/\{\{(\w+)\}\}/g)].map(m => m[1]);
+      const params = it.p || [];
+      const pkeys = params.map(p => p.k);
+      assert(new Set(pkeys).size === pkeys.length, `参数 key 无重复: ${it.id}`);
+      assert(new Set(markers).size === new Set(pkeys).size && markers.every(k => pkeys.includes(k)) && pkeys.every(k => markers.includes(k)),
+        `命令占位符与参数一一对应: ${it.id}`);
+      assert(params.every(p => p.k && p.ph), `参数都有提示文字: ${it.id}`);
+      const rest = it.cmd.replace(/\{\{\w+\}\}/g, '');
+      assert(!rest.includes('{{') && !rest.includes('}}'), `占位符闭合完整: ${it.id}`);
+    }
+  }
+  assert(allIds.size === (eds.dst?.items?.length || 0) + (eds.sp?.items?.length || 0), '联机版 / 单机版命令 id 全局唯一');
+  const countAll = eds.sp?.items?.find(it => it.title === '统计全部实体数量');
+  assert(!!countAll && countAll.cmd === 'c_countallprefabs()', '单机版统计全部实体命令已修正为无参写法');
+}
 
 /* --- 文本完整性 --- */
 const emptyReq = cook.rec.filter(r => !r.req || !r.req.trim()).map(r => r.id);

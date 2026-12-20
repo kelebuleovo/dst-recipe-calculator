@@ -6,8 +6,9 @@
 
 ### `meta.json`
 ```json
-{ "name": "...", "version": "2.0.0", "updated": "2026-12-17",
-  "counts": { "craftItems": 919, "craftMaterials": 262, "cookRecipes": 81, "cookIngredients": 145 },
+{ "name": "...", "version": "2.1.0", "updated": "2026-12-20",
+  "counts": { "craftItems": 919, "craftMaterials": 262, "cookRecipes": 81, "cookIngredients": 145,
+              "commandsDst": 113, "commandsSp": 89 },
   "sources": [ "..." ] }
 ```
 `version` / `updated` 显示在列表页脚与说明弹层；发版时同时更新 `package.json` 的 `version`。
@@ -59,6 +60,49 @@
 ### `ing-dishes.json`
 `{ 食材id: { key: [料理id...], fill: [料理id...] } }`，由 `node scripts/gen-ing-dishes.mjs` 生成（按 `core` 枚举 4 格组合的精确模拟，约 2–3 分钟）。改动 `rec` 或 `ing` 后重新运行并 `npm run validate`。
 
+### `commands.json` — 控制台命令（2026-12-20 核实）
+```jsonc
+{
+  "updated": "2026-12-20",
+  "source": "Don't Starve Wiki · Console/...（页面见 tools/data-pipeline/verify_commands.py）",
+  "editions": {
+    "dst": {
+      "label": "联机版命令",
+      "cats": [ { "k": "simple", "label": "简单命令" }, ... ],   // 6 个分类
+      "items": [ /* 113 条 */ ]
+    },
+    "sp": {
+      "label": "单机版命令",
+      "cats": [ ... ],                                          // 5 个分类
+      "items": [ /* 89 条 */ ]
+    }
+  }
+}
+```
+命令条目字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 全局唯一；用于收藏与输入值记忆（`dst_cmd_favs_v1` 等），尽量保持稳定 |
+| `cat` | 对应 `cats[].k` |
+| `title` | 中文功能名（界面显示） |
+| `en` | wiki 英文条目标题（用于核对与搜索；不直接显示为主标题） |
+| `cmd` | 命令模板；可含 `{{参数名}}` 占位符。占位符可重复出现（如身体部位、等比缩放），界面会同步输入框内容 |
+| `p[]` | 参数定义：`k`（与占位符同名）、`ph`（输入框提示文字，必须填写）、`val`（可选；输入留空时复制使用，如数量默认 `1`） |
+| `desc` | 中文说明（纯展示） |
+| `note` | 可选备注：仅本地 / 仅远程 / 专用服务器 / DLC / 角色 / 警告等 |
+
+口径与约定：
+- **底表**：`E:\pi\饥荒联机版(原版无mod)\命令大全.xlsx`（108 + 81 行 = 189 行）按 wiki 页面核实；页面原文为「A / B」的双写法拆成独立条目，因此数据是 **联机版 113 条 / 单机版 89 条**（多出的包括 `c_godmode()/c_supergodmode()`、`c_shutdown(true/false)` 等拆分，另加 1 条「生成虫洞（一步完成）」）。
+- **已核实修正**：
+  - 单机版「统计全部实体数量」：wiki 原文 `c_countallprefabs("prefab")` 多写了参数；实际应为 `c_countallprefabs()`（`validate.mjs` 有断言）。
+  - 联机版 `c_setbeaverness(percentage)`：wiki 仍列出，但当前官方联机版脚本中没有该命令；备注保留「可能已失效」，不要静默删除或当成正常命令修回。
+  - 事件类命令的字符串参数（昼夜 `day`/`dusk`/`night`、季节、噩梦阶段等）在模板里已带引号，输入框只填值。
+  - 单机版解锁角色等两条语句的命令用 `; ` 连接（Lua 允许），保证复制出来可直接粘贴。
+  - 重要 DLC 备注（巨人统治 / 海难 / 哈姆雷特）与 wiki 条目标题旁的图标一致。
+- **交互**：`cmdVals`（会话内）保存每个条目已填的参数，切换分类/搜索/收藏不会丢；版本、分类、收藏写入 `localStorage`（`dst_cmd_edition_v1` / `dst_cmd_cat_v1` / `dst_cmd_favs_v1`）。必填参数为空时阻止复制并高亮输入框；可选参数留空用 `val`。
+- **更新流程**：先打开 wiki 两个 Console 页面核对原文 → 改 `commands.json` → 运行 `npm run validate`、`python -I tools/data-pipeline/verify_commands.py`（无网时可加 `--offline-dir` 指向提前保存的两个 html）→ `npm run build && npm run test:ui`。同步更新 `meta.json` 的 `counts.commandsDst/commandsSp` 与 `updated`。
+
 ## 2. 图标（`src/assets/icons/`）
 
 | 目录 | 数量 | 文件名（键） | 尺寸 |
@@ -71,7 +115,7 @@
 
 `build.mjs` 会检查每个运行时被引用的图标文件是否存在，并转成 data URI 注入。
 
-## 3. 从官方脚本重新同步（`tools/data-pipeline/`）
+## 3. 从官方脚本 / Wiki 重新同步（`tools/data-pipeline/`）
 
 当游戏更新导致配方/数值变化时：
 

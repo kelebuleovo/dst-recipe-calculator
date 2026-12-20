@@ -56,7 +56,7 @@ await wait(600);
 
 /* ---------- 制作 ---------- */
 log('\n[制作]');
-check(await page.locator('.mtab').count() === 4, '顶部 4 个主选项');
+check(await page.locator('.mtab').count() === 5, '顶部 5 个主选项');
 check(await page.locator('#grid .tile').count() === 919, '制作网格 919 件物品');
 check(await page.locator('#cats .cat').count() === 40, '40 个分类');
 await shot('01-craft.png');
@@ -271,6 +271,70 @@ await wait(350);
   const after = await page.evaluate(() => document.getElementById('qResults').getBoundingClientRect().height);
   check(after > before + 60, '烹饪查询结果面板可拖动高度', `${Math.round(before)} -> ${Math.round(after)}`);
 }
+
+/* ---------- 命令 ---------- */
+log('\n[命令]');
+await page.locator('.mtab[data-tab="cmd"]').click();
+await wait(220);
+check(await page.locator('#cmdEdition .ed-btn').count() === 2, '联机版 / 单机版切换按钮');
+check((await page.locator('#cmdEdition .ed-btn.active').innerText()).includes('联机版命令'), '默认显示联机版命令');
+check(await page.locator('#cmdSeg .seg').count() === 7, '联机版 7 个小选项（收藏 + 6 分类）');
+check(await page.locator('#cmdList .cmd-card').count() === 19, '联机版简单命令 19 条');
+{
+  await page.locator('#cmdSeg .seg[data-cc="fav"]').click();
+  await wait(140);
+  check((await page.locator('#cmdList').innerText()).includes('还没有收藏命令'), '收藏为空时的提示');
+  await page.locator('#cmdSeg .seg[data-cc="simple"]').click();
+  await wait(140);
+}
+const spawnCard = page.locator('#cmdList .cmd-card').first();
+const spawnInputs = spawnCard.locator('.cmd-input');
+check(await spawnInputs.count() === 2 && (await spawnInputs.nth(0).getAttribute('placeholder')).includes('prefab'), '自定义参数位置显示输入框与提示文字');
+await spawnInputs.nth(0).fill('log');
+check((await spawnInputs.nth(0).inputValue()) === 'log' && (await spawnInputs.nth(0).getAttribute('placeholder')).length > 0, '输入参数后提示被内容替换');
+await spawnCard.locator('.cmd-copy').click();
+await wait(260);
+check((await spawnCard.locator('.cmd-copy').innerText()).includes('已复制') && (await page.locator('#toast').innerText()).includes('c_spawn("log",1)'), '复制按钮按输入内容复制完整命令');
+const giveCard = page.locator('#cmdList .cmd-card').nth(1);
+await giveCard.locator('.cmd-copy').click();
+await wait(180);
+check(await giveCard.locator('.cmd-input').first().evaluate(el => el.classList.contains('missing')), '必填参数为空时阻止复制并提示填写');
+await spawnCard.locator('.cmd-star').click();
+await wait(160);
+check((await page.locator('#cmdSeg .seg').first().innerText()).includes('1'), '收藏命令后计数更新');
+await page.locator('#cmdSeg .seg[data-cc="fav"]').click();
+await wait(160);
+check(await page.locator('#cmdList .cmd-card').count() === 1, '收藏分类只显示已收藏命令');
+await shot('12-cmd-fav.png');
+await page.locator('#cmdEdition .ed-btn[data-ed="sp"]').click();
+await wait(200);
+check((await page.locator('#cmdEdition .ed-btn.active').innerText()).includes('单机版命令'), '切换到单机版命令');
+check(await page.locator('#cmdSeg .seg').count() === 6, '单机版 6 个小选项（收藏 + 5 分类）');
+await page.locator('#cmdSeg .seg[data-cc="profile"]').click();
+await wait(160);
+check(await page.locator('#cmdList .cmd-card').count() === 21, '单机版角色档案 21 条');
+await page.locator('#cmdSeg .seg[data-cc="world"]').click();
+await wait(160);
+{
+  const card = page.locator('#cmdList .cmd-card', { hasText: '统计全部实体数量' });
+  check(await card.count() === 1 && (await card.locator('.cmd-code').innerText()).trim() === 'c_countallprefabs()', 'wiki 笔误命令已修正为无参写法');
+}
+await page.locator('#cmdSeg .seg[data-cc="misc"]').click();
+await wait(160);
+await page.fill('#search', 'c_skipdays');
+await wait(220);
+check(await page.locator('#cmdList .cmd-card').count() === 1 && (await page.locator('#cmdMeta').innerText()).includes('全部分类'), '命令搜索跨分类过滤');
+await page.locator('#clearSearch').click();
+await wait(220);
+check((await page.locator('#cmdSeg .seg.active').innerText()).includes('杂项命令'), '清除搜索后恢复原分类');
+await page.reload();
+await wait(520);
+await page.locator('.mtab[data-tab="cmd"]').click();
+await wait(220);
+check((await page.locator('#cmdEdition .ed-btn.active').innerText()).includes('单机版命令'), '记住上次打开的命令版本');
+check((await page.locator('#cmdSeg .seg.active').innerText()).includes('杂项命令'), '记住上次打开的命令分类');
+check(await page.locator('#cmdList .cmd-card').count() === 6, '单机版杂项命令 6 条');
+await shot('13-cmd-sp.png');
 
 /* ---------- 大字 & 窄屏截图 ---------- */
 log('\n[大字 / 窄屏]');
